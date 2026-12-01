@@ -16,7 +16,7 @@ jobs:
   Lint:
     permissions:
       contents: read
-    uses: stacklet/github-tooling/.github/workflows/run-script.yml@48cc95e34ca3ff105998f6b649ddee54bf6da4c2 # v1.1.0
+    uses: stacklet/github-tooling/.github/workflows/run-script.yml@a1be6a139cc618ba7fc5729ca4658e698c1e9465 # v1.2.0
     secrets:
       STEP_SECURITY_API_KEY: ${{ secrets.STEP_SECURITY_API_KEY }}
     with:
@@ -29,7 +29,7 @@ jobs:
   Tests:
     permissions:
       contents: read
-    uses: stacklet/github-tooling/.github/workflows/run-script.yml@48cc95e34ca3ff105998f6b649ddee54bf6da4c2 # v1.1.0
+    uses: stacklet/github-tooling/.github/workflows/run-script.yml@a1be6a139cc618ba7fc5729ca4658e698c1e9465 # v1.2.0
     secrets:
       STEP_SECURITY_API_KEY: ${{ secrets.STEP_SECURITY_API_KEY }}
     with:
