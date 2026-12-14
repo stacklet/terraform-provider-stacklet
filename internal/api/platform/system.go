@@ -51,6 +51,29 @@ type GCPIntegrationSurfaceAwsRelay struct {
 	RoleArn string `graphql:"roleArn"`
 }
 
+// AzureIntegrationSurface is the data returned by reading Azure integration configuration details.
+type AzureIntegrationSurface struct {
+	TrustAws AzureIntegrationSurfaceTrustAws `graphql:"trustAws"`
+	AwsRelay AzureIntegrationSurfaceAwsRelay `graphql:"awsRelay"`
+}
+
+// AzureIntegrationSurfaceTrustAws holds AWS trust configuration for Azure integration.
+type AzureIntegrationSurfaceTrustAws struct {
+	AccountID         string `graphql:"accountId"`
+	AssetdbRoleName   string `graphql:"assetdbRoleName"`
+	CostQueryRoleName string `graphql:"costQueryRoleName"`
+	ExecutionRoleName string `graphql:"executionRoleName"`
+	IssuerURL         string `graphql:"issuerUrl"`
+	PlatformRoleName  string `graphql:"platformRoleName"`
+	RolePath          string `graphql:"rolePath"`
+}
+
+// AzureIntegrationSurfaceAwsRelay holds AWS relay configuration for Azure integration.
+type AzureIntegrationSurfaceAwsRelay struct {
+	BusArn  string `graphql:"busArn"`
+	RoleArn string `graphql:"roleArn"`
+}
+
 type systemAPI struct {
 	c *client
 }
@@ -86,4 +109,15 @@ func (a systemAPI) GCPIntegrationSurface(ctx context.Context) (*GCPIntegrationSu
 		return nil, err
 	}
 	return &query.GCPIntegrationSurface, nil
+}
+
+// AzureIntegrationSurface returns details for the Azure platform integration.
+func (a systemAPI) AzureIntegrationSurface(ctx context.Context) (*AzureIntegrationSurface, error) {
+	var query struct {
+		AzureIntegrationSurface AzureIntegrationSurface `graphql:"azureIntegrationSurface"`
+	}
+	if err := a.c.Query(ctx, &query, nil); err != nil {
+		return nil, err
+	}
+	return &query.AzureIntegrationSurface, nil
 }

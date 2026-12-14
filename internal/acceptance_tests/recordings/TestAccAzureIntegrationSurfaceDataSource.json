@@ -1,0 +1,76 @@
+{
+  "{azureIntegrationSurface{trustAws{accountId,assetdbRoleName,costQueryRoleName,executionRoleName,issuerUrl,platformRoleName,rolePath},awsRelay{busArn,roleArn}}}": [
+    {
+      "request": {
+        "query": "{azureIntegrationSurface{trustAws{accountId,assetdbRoleName,costQueryRoleName,executionRoleName,issuerUrl,platformRoleName,rolePath},awsRelay{busArn,roleArn}}}"
+      },
+      "response": {
+        "data": {
+          "azureIntegrationSurface": {
+            "awsRelay": {
+              "busArn": "arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay",
+              "roleArn": "arn:aws:iam::905418385756:role/ack-azure-enclave"
+            },
+            "trustAws": {
+              "accountId": "905418385756",
+              "assetdbRoleName": "ack-collector",
+              "costQueryRoleName": "ack-cur-read",
+              "executionRoleName": "ack-stacklet-execution",
+              "issuerUrl": "https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws",
+              "platformRoleName": "ack-stacklet-platform",
+              "rolePath": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "query": "{azureIntegrationSurface{trustAws{accountId,assetdbRoleName,costQueryRoleName,executionRoleName,issuerUrl,platformRoleName,rolePath},awsRelay{busArn,roleArn}}}"
+      },
+      "response": {
+        "data": {
+          "azureIntegrationSurface": {
+            "awsRelay": {
+              "busArn": "arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay",
+              "roleArn": "arn:aws:iam::905418385756:role/ack-azure-enclave"
+            },
+            "trustAws": {
+              "accountId": "905418385756",
+              "assetdbRoleName": "ack-collector",
+              "costQueryRoleName": "ack-cur-read",
+              "executionRoleName": "ack-stacklet-execution",
+              "issuerUrl": "https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws",
+              "platformRoleName": "ack-stacklet-platform",
+              "rolePath": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "query": "{azureIntegrationSurface{trustAws{accountId,assetdbRoleName,costQueryRoleName,executionRoleName,issuerUrl,platformRoleName,rolePath},awsRelay{busArn,roleArn}}}"
+      },
+      "response": {
+        "data": {
+          "azureIntegrationSurface": {
+            "awsRelay": {
+              "busArn": "arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay",
+              "roleArn": "arn:aws:iam::905418385756:role/ack-azure-enclave"
+            },
+            "trustAws": {
+              "accountId": "905418385756",
+              "assetdbRoleName": "ack-collector",
+              "costQueryRoleName": "ack-cur-read",
+              "executionRoleName": "ack-stacklet-execution",
+              "issuerUrl": "https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws",
+              "platformRoleName": "ack-stacklet-platform",
+              "rolePath": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}
