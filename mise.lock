@@ -24,25 +24,25 @@ checksum = "sha256:830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee
 url = "https://dl.google.com/go/go1.27.5.darwin-amd64.tar.gz"
 
 [[tools.go]]
-version = "1.25.8"
+version = "1.26.0"
 backend = "core:go"
-specifiers = ["1.25.8"]
+specifiers = ["1.26.0"]
 
 [tools.go."platforms.linux-arm64"]
-checksum = "sha256:7d137f59f66bb93f40a6b2b11e713adc2a9d0c8d9ae581718e3fad19e5295dc7"
-url = "https://dl.google.com/go/go1.25.8.linux-arm64.tar.gz"
+checksum = "sha256:bd03b743eb6eb4193ea3c3fd3956546bf0e3ca5b7076c8226334afe6b75704cd"
+url = "https://dl.google.com/go/go1.26.0.linux-arm64.tar.gz"
 
 [tools.go."platforms.linux-x64"]
-checksum = "sha256:ceb5e041bbc3893846bd1614d76cb4681c91dadee579426cf21a63f2d7e03be6"
-url = "https://dl.google.com/go/go1.25.8.linux-amd64.tar.gz"
+checksum = "sha256:aac1b08a0fb0c4e0a7c1555beb7b59180b05dfc5a3d62e40e9de90cd42f88235"
+url = "https://dl.google.com/go/go1.26.0.linux-amd64.tar.gz"
 
 [tools.go."platforms.macos-arm64"]
-checksum = "sha256:c6547959f5dbe8440bf3da972bd65ba900168de5e7ab01464fbdc7ac8375c21c"
-url = "https://dl.google.com/go/go1.25.8.darwin-arm64.tar.gz"
+checksum = "sha256:b1640525dfe68f066d56f200bef7bf4dce955a1a893bd061de6754c211431023"
+url = "https://dl.google.com/go/go1.26.0.darwin-arm64.tar.gz"
 
 [tools.go."platforms.macos-x64"]
-checksum = "sha256:a0b8136598baf192af400051cee2481ffb407f4c113a81ff400896e26cbce9e4"
-url = "https://dl.google.com/go/go1.25.8.darwin-amd64.tar.gz"
+checksum = "sha256:1ca28b7703cbea05a65b2a1d92d6b308610ef92f8824578a0874f2e60c9d5a22"
+url = "https://dl.google.com/go/go1.26.0.darwin-amd64.tar.gz"
 
 [[tools.gofumpt]]
 version = "0.12.0"
