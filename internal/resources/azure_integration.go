@@ -434,9 +434,11 @@ func buildAzureInfrastructureInput(ctx context.Context, obj types.Object) (*plat
 		return nil, diags
 	}
 
+	// An omitted prefix means no prefix: send it explicitly, so that removing it
+	// from the config clears it rather than leaving the previous value.
 	return &platform.AzureIntegrationCustomerInfrastructureInput{
 		ResourceLocation: m.ResourceLocation.ValueStringPointer(),
-		ResourcePrefix:   m.ResourcePrefix.ValueStringPointer(),
+		ResourcePrefix:   ptr(m.ResourcePrefix.ValueString()),
 	}, diags
 }
 
@@ -453,14 +455,14 @@ func buildAzureTenantInput(ctx context.Context, obj types.Object) (*platform.Azu
 		return nil, diags
 	}
 
-	input := &platform.AzureIntegrationCustomerTenantInput{ID: m.ID.ValueStringPointer()}
-	if !m.ManagementGroupIDs.IsNull() && !m.ManagementGroupIDs.IsUnknown() {
-		ids := platform.StringsList(m.ManagementGroupIDs)
-		input.ManagementGroupIDs = &ids
-	}
-	if !m.SubscriptionIDs.IsNull() && !m.SubscriptionIDs.IsUnknown() {
-		ids := platform.StringsList(m.SubscriptionIDs)
-		input.SubscriptionIDs = &ids
+	// Omitted lists mean empty: send them explicitly, so that removing a value
+	// from the config removes it from the integration, instead of leaving it as is.
+	managementGroupIDs := nonNilStrings(platform.StringsList(m.ManagementGroupIDs))
+	subscriptionIDs := nonNilStrings(platform.StringsList(m.SubscriptionIDs))
+	input := &platform.AzureIntegrationCustomerTenantInput{
+		ID:                 m.ID.ValueStringPointer(),
+		ManagementGroupIDs: &managementGroupIDs,
+		SubscriptionIDs:    &subscriptionIDs,
 	}
 	return input, diags
 }
@@ -468,8 +470,12 @@ func buildAzureTenantInput(ctx context.Context, obj types.Object) (*platform.Azu
 func buildAzureCostSourcesInput(ctx context.Context, l types.List) (*[]platform.AzureIntegrationCustomerCostSourceInput, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	if l.IsNull() || l.IsUnknown() {
+	if l.IsUnknown() {
 		return nil, diags
+	}
+	if l.IsNull() {
+		// Omitted means empty, so that removing the sources clears them.
+		return &[]platform.AzureIntegrationCustomerCostSourceInput{}, diags
 	}
 
 	var ms []models.AzureIntegrationCustomerCostSourceModel
@@ -492,8 +498,12 @@ func buildAzureCostSourcesInput(ctx context.Context, l types.List) (*[]platform.
 func buildAzureSecurityContextsInput(ctx context.Context, l types.List) (*[]platform.AzureIntegrationCustomerSecurityContextInput, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	if l.IsNull() || l.IsUnknown() {
+	if l.IsUnknown() {
 		return nil, diags
+	}
+	if l.IsNull() {
+		// Omitted means empty, so that removing the contexts clears them.
+		return &[]platform.AzureIntegrationCustomerSecurityContextInput{}, diags
 	}
 
 	var ms []models.AzureIntegrationCustomerSecurityContextModel
@@ -506,8 +516,20 @@ func buildAzureSecurityContextsInput(ctx context.Context, l types.List) (*[]plat
 	for i, m := range ms {
 		result[i] = platform.AzureIntegrationCustomerSecurityContextInput{
 			Name:       m.Name.ValueString(),
-			ExtraRoles: platform.StringsList(m.ExtraRoles),
+			ExtraRoles: nonNilStrings(platform.StringsList(m.ExtraRoles)),
 		}
 	}
 	return &result, diags
+}
+
+// nonNilStrings returns an empty list instead of nil, so that it's sent as [] and not null.
+func nonNilStrings(l []string) []string {
+	if l == nil {
+		return []string{}
+	}
+	return l
+}
+
+func ptr[T any](v T) *T {
+	return &v
 }

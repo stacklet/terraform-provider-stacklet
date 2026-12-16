@@ -117,6 +117,42 @@ resource "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.extra_roles.#", "2"),
 			),
 		},
+		// Remove optional values, which must clear them
+		{
+			Config: `
+resource "stacklet_azure_integration" "test" {
+  key = "{{.Prefix}}-azure-integration"
+  customer_config_input = {
+    infrastructure = {
+      resource_location = "westus"
+    }
+    tenant = {
+      id               = "11111111-1111-1111-1111-111111111111"
+      subscription_ids = ["22222222-2222-2222-2222-222222222222"]
+    }
+    cost_sources = [
+      {
+        storage_account_id = "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+        container          = "exports"
+        path               = "/monthly"
+      }
+    ]
+    security_contexts = [
+      {
+        name = "custom-ctx"
+      }
+    ]
+  }
+}
+`,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.infrastructure.resource_prefix", ""),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.management_group_ids.#", "0"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.subscription_ids.#", "1"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.#", "1"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.extra_roles.#", "0"),
+			),
+		},
 		// Set access_config_blob_input, as output by the Terraform module
 		{
 			Config: `
