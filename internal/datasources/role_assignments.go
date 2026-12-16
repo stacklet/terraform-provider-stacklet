@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,31 +27,16 @@ func (d *roleAssignmentsDataSource) Schema(_ context.Context, _ datasource.Schem
 	resp.Schema = schema.Schema{
 		Description: "Retrieve role assignments for a specific target. This data source allows you to query which principals (users or user groups) have been granted roles on a particular target (system, account group, policy collection, or repository).",
 		Attributes: map[string]schema.Attribute{
-			"target": schema.StringAttribute{
-				Description: "An opaque target identifier to query role assignments for. Use the 'role_assignment_target' attribute from resource outputs.",
-				Required:    true,
-			},
+			"target": schemahelpers.RequiredString("An opaque target identifier to query role assignments for. Use the 'role_assignment_target' attribute from resource outputs."),
 			"assignments": schema.ListNestedAttribute{
 				Description: "The list of role assignments for the target.",
 				Computed:    true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
-						"id": schema.StringAttribute{
-							Description: "The unique identifier of the role assignment.",
-							Computed:    true,
-						},
-						"role_name": schema.StringAttribute{
-							Description: "The name of the role assigned.",
-							Computed:    true,
-						},
-						"principal": schema.StringAttribute{
-							Description: "An opaque principal identifier.",
-							Computed:    true,
-						},
-						"target": schema.StringAttribute{
-							Description: "An opaque target identifier.",
-							Computed:    true,
-						},
+						"id":        schemahelpers.ComputedString("The unique identifier of the role assignment."),
+						"role_name": schemahelpers.ComputedString("The name of the role assigned."),
+						"principal": schemahelpers.ComputedString("An opaque principal identifier."),
+						"target":    schemahelpers.ComputedString("An opaque target identifier."),
 					},
 				},
 			},

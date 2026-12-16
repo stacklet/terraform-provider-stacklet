@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,103 +27,40 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a notification report group by name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the report group.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name for the report group.",
-				Required:    true,
-			},
-			"enabled": schema.BoolAttribute{
-				Description: "Whether the report group is enabled.",
-				Computed:    true,
-			},
-			"bindings": schema.ListAttribute{
-				Description: "List of UUIDs for bindings the report group is for.",
-				Computed:    true,
-				ElementType: types.StringType,
-			},
-			"source": schema.StringAttribute{
-				Description: "Type of the source for the report group.",
-				Computed:    true,
-			},
-			"schedule": schema.StringAttribute{
-				Description: "Notification schedule.",
-				Computed:    true,
-			},
-			"group_by": schema.ListAttribute{
-				Description: "Fields on which matching resources are grouped.",
-				Computed:    true,
-				ElementType: types.StringType,
-			},
-			"use_message_settings": schema.BoolAttribute{
-				Description: "Whether to use delivery settings from the notification message.",
-				Computed:    true,
-			},
+			"id":                   schemahelpers.ComputedString("The GraphQL Node ID of the report group."),
+			"name":                 schemahelpers.RequiredString("The name for the report group."),
+			"enabled":              schemahelpers.ComputedBool("Whether the report group is enabled."),
+			"bindings":             schemahelpers.ComputedStrings("List of UUIDs for bindings the report group is for."),
+			"source":               schemahelpers.ComputedString("Type of the source for the report group."),
+			"schedule":             schemahelpers.ComputedString("Notification schedule."),
+			"group_by":             schemahelpers.ComputedStrings("Fields on which matching resources are grouped."),
+			"use_message_settings": schemahelpers.ComputedBool("Whether to use delivery settings from the notification message."),
 		},
 		Blocks: map[string]schema.Block{
 			"email_delivery_settings": schema.ListNestedBlock{
 				Description: "Notifications delivery settings for email.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"cc": schema.ListAttribute{
-							Description: "List of CC addresses.",
-							Computed:    true,
-							ElementType: types.StringType,
-						},
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
-						"format": schema.StringAttribute{
-							Description: "Email format (html or plain). Autodetected from the template if not specified.",
-							Computed:    true,
-						},
-						"from": schema.StringAttribute{
-							Description: "Email from address.",
-							Computed:    true,
-						},
-						"priority": schema.StringAttribute{
-							Description: "Email priority.",
-							Computed:    true,
-						},
+						"cc":               schemahelpers.ComputedStrings("List of CC addresses."),
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
+						"format":           schemahelpers.ComputedString("Email format (html or plain). Autodetected from the template if not specified."),
+						"from":             schemahelpers.ComputedString("Email from address."),
+						"priority":         schemahelpers.ComputedString("Email priority."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"subject": schema.StringAttribute{
-							Description: "Email subject.",
-							Computed:    true,
-						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the email.",
-							Computed:    true,
-						},
+						"subject":  schemahelpers.ComputedString("Email subject."),
+						"template": schemahelpers.ComputedString("Name of the template for the email."),
 					},
 				},
 			},
@@ -131,42 +68,21 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Description: "Notifications delivery settings for Slack.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Computed:    true,
-						},
+						"template": schemahelpers.ComputedString("Name of the template for the notification."),
 					},
 				},
 			},
@@ -174,42 +90,21 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Description: "Notifications delivery settings for Microsoft Teams.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Computed:    true,
-						},
+						"template": schemahelpers.ComputedString("Name of the template for the notification."),
 					},
 				},
 			},
@@ -217,54 +112,24 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Description: "Notifications delivery settings for ServiceNow.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
-						"impact": schema.StringAttribute{
-							Description: "Impact to use for the ticket.",
-							Computed:    true,
-						},
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
+						"impact":           schemahelpers.ComputedString("Impact to use for the ticket."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"short_description": schema.StringAttribute{
-							Description: "Ticket description.",
-							Computed:    true,
-						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Computed:    true,
-						},
-						"urgency": schema.StringAttribute{
-							Description: "Ticket urgency.",
-							Computed:    true,
-						},
+						"short_description": schemahelpers.ComputedString("Ticket description."),
+						"template":          schemahelpers.ComputedString("Name of the template for the notification."),
+						"urgency":           schemahelpers.ComputedString("Ticket urgency."),
 					},
 				},
 			},
@@ -272,54 +137,24 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Description: "Notifications delivery settings for Jira.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Computed:    true,
-						},
-						"description": schema.StringAttribute{
-							Description: "Ticket description.",
-							Computed:    true,
-						},
-						"project": schema.StringAttribute{
-							Description: "Jira project key.",
-							Computed:    true,
-						},
-						"summary": schema.StringAttribute{
-							Description: "Ticket summary.",
-							Computed:    true,
-						},
+						"template":    schemahelpers.ComputedString("Name of the template for the notification."),
+						"description": schemahelpers.ComputedString("Ticket description."),
+						"project":     schemahelpers.ComputedString("Jira project key."),
+						"summary":     schemahelpers.ComputedString("Ticket summary."),
 					},
 				},
 			},
@@ -327,42 +162,21 @@ func (d *reportGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 				Description: "Notifications delivery settings for Symphony.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"first_match_only": schema.BoolAttribute{
-							Description: "Only report the first match.",
-							Computed:    true,
-						},
+						"first_match_only": schemahelpers.ComputedBool("Only report the first match."),
 						"recipients": schema.ListNestedAttribute{
 							Description: "Recipients for the notification.",
 							Computed:    true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
-									"account_owner": schema.BoolAttribute{
-										Description: "Whether to notify the account owner.",
-										Computed:    true,
-									},
-									"event_owner": schema.BoolAttribute{
-										Description: "Whether to notify the event owner.",
-										Computed:    true,
-									},
-									"resource_owner": schema.BoolAttribute{
-										Description: "Whether to notify the resource owner.",
-										Computed:    true,
-									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Computed:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Computed:    true,
-									},
+									"account_owner":  schemahelpers.ComputedBool("Whether to notify the account owner."),
+									"event_owner":    schemahelpers.ComputedBool("Whether to notify the event owner."),
+									"resource_owner": schemahelpers.ComputedBool("Whether to notify the resource owner."),
+									"tag":            schemahelpers.ComputedString("Tag to match the resource owner from."),
+									"value":          schemahelpers.ComputedString("Explicit value for a notification recipient."),
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Computed:    true,
-						},
+						"template": schemahelpers.ComputedString("Name of the template for the notification."),
 					},
 				},
 			},

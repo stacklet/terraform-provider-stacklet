@@ -18,6 +18,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -41,13 +42,7 @@ func (r *configurationProfileJiraResource) Schema(_ context.Context, _ resource.
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -55,28 +50,16 @@ The profile is global, adding multiple resources of this kind will cause them to
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"url": schema.StringAttribute{
-				Description: "The Jira instance URL.",
-				Required:    true,
-			},
-			"user": schema.StringAttribute{
-				Description: "The Jira instance authentication username.",
-				Required:    true,
-			},
-			"api_key": schema.StringAttribute{
-				Description: "The encrypted value for the API key, returned by the API.",
-				Computed:    true,
-			},
+			"url":     schemahelpers.RequiredString("The Jira instance URL."),
+			"user":    schemahelpers.RequiredString("The Jira instance authentication username."),
+			"api_key": schemahelpers.ComputedString("The encrypted value for the API key, returned by the API."),
 			"api_key_wo": schema.StringAttribute{
 				Description: "The input value for the API key.",
 				Required:    true,
 				Sensitive:   true,
 				WriteOnly:   true,
 			},
-			"api_key_wo_version": schema.StringAttribute{
-				Description: "The version for the API key. Must be changed to update api_key_wo.",
-				Required:    true,
-			},
+			"api_key_wo_version": schemahelpers.RequiredString("The version for the API key. Must be changed to update api_key_wo."),
 		},
 		Blocks: map[string]schema.Block{
 			"project": schema.ListNestedBlock{
@@ -87,22 +70,10 @@ The profile is global, adding multiple resources of this kind will cause them to
 				},
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"closed_status": schema.StringAttribute{
-							Description: "The state for closed tickets.",
-							Required:    true,
-						},
-						"issue_type": schema.StringAttribute{
-							Description: "The type of issue to use for tickets.",
-							Required:    true,
-						},
-						"name": schema.StringAttribute{
-							Description: "The name of the project.",
-							Required:    true,
-						},
-						"project": schema.StringAttribute{
-							Description: "The ID of the project.",
-							Required:    true,
-						},
+						"closed_status": schemahelpers.RequiredString("The state for closed tickets."),
+						"issue_type":    schemahelpers.RequiredString("The type of issue to use for tickets."),
+						"name":          schemahelpers.RequiredString("The name of the project."),
+						"project":       schemahelpers.RequiredString("The ID of the project."),
 					},
 				},
 			},

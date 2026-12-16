@@ -12,6 +12,7 @@ import (
 
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -32,13 +33,7 @@ func (r *accountGroupMappingResource) Schema(_ context.Context, _ resource.Schem
 	resp.Schema = schema.Schema{
 		Description: "Manages an account within an account group.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The ID of the account group mapping.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The ID of the account group mapping."),
 			"group_uuid": schema.StringAttribute{
 				Description: "The UUID of the account group.",
 				Required:    true,

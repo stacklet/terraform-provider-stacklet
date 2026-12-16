@@ -25,6 +25,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/iac"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -57,14 +58,8 @@ func (r *iacPolicySourceResource) Schema(ctx context.Context, req resource.Schem
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"url": schema.StringAttribute{
-				Description: "The URL of the remote repository.",
-				Required:    true,
-			},
-			"branch": schema.StringAttribute{
-				Description: "The branch to scan for policies. If not set, the default branch is used.",
-				Optional:    true,
-			},
+			"url":    schemahelpers.RequiredString("The URL of the remote repository."),
+			"branch": schemahelpers.OptionalString("The branch to scan for policies. If not set, the default branch is used."),
 			"paths": schema.SetAttribute{
 				Description: "The directories to scan for policies. If not set, the whole repository is scanned.",
 				Optional:    true,
@@ -108,20 +103,14 @@ func (r *iacPolicySourceResource) Schema(ctx context.Context, req resource.Schem
 				Description: "Authentication to the remote repository with a user and password or token.",
 				Optional:    true,
 				Attributes: map[string]schema.Attribute{
-					"user": schema.StringAttribute{
-						Description: "The user with access to the remote repository.",
-						Required:    true,
-					},
+					"user": schemahelpers.RequiredString("The user with access to the remote repository."),
 					"token_wo": schema.StringAttribute{
 						Description: "The password or token to access the remote repository.",
 						Required:    true,
 						Sensitive:   true,
 						WriteOnly:   true,
 					},
-					"token_wo_version": schema.StringAttribute{
-						Description: "Change value to update token_wo.",
-						Required:    true,
-					},
+					"token_wo_version": schemahelpers.RequiredString("Change value to update token_wo."),
 				},
 				Validators: []validator.Object{
 					objectvalidator.ConflictsWith(path.MatchRoot("ssh_auth")),
@@ -131,20 +120,14 @@ func (r *iacPolicySourceResource) Schema(ctx context.Context, req resource.Schem
 				Description: "Authentication to the remote repository with an SSH key.",
 				Optional:    true,
 				Attributes: map[string]schema.Attribute{
-					"user": schema.StringAttribute{
-						Description: "The user with access to the remote repository.",
-						Required:    true,
-					},
+					"user": schemahelpers.RequiredString("The user with access to the remote repository."),
 					"private_key_wo": schema.StringAttribute{
 						Description: "The SSH private key to access the remote repository.",
 						Required:    true,
 						Sensitive:   true,
 						WriteOnly:   true,
 					},
-					"private_key_wo_version": schema.StringAttribute{
-						Description: "Change value to update private_key_wo.",
-						Required:    true,
-					},
+					"private_key_wo_version": schemahelpers.RequiredString("Change value to update private_key_wo."),
 					"passphrase_wo": schema.StringAttribute{
 						Description: "The passphrase for the SSH private key.",
 						Optional:    true,

@@ -10,6 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemavalidate"
@@ -29,26 +30,14 @@ func (d *policyDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a policy, by UUID or name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the policy.",
-				Computed:    true,
-			},
-			"uuid": schema.StringAttribute{
-				Description: "The UUID of the policy, alternative to the name.",
-				Optional:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the policy, alternative to the UUID.",
-				Optional:    true,
-			},
+			"id":   schemahelpers.ComputedString("The GraphQL Node ID of the policy."),
+			"uuid": schemahelpers.OptionalString("The UUID of the policy, alternative to the name."),
+			"name": schemahelpers.OptionalString("The name of the policy, alternative to the UUID."),
 			"version": schema.Int32Attribute{
 				Description: "The version policy. If not specified, the latest is used.",
 				Optional:    true,
 			},
-			"description": schema.StringAttribute{
-				Description: "The description of the policy.",
-				Computed:    true,
-			},
+			"description": schemahelpers.ComputedString("The description of the policy."),
 			"cloud_provider": schema.StringAttribute{
 				Description: "The cloud provider for the policy (aws, azure, gcp, kubernetes, or tencentcloud).",
 				Computed:    true,
@@ -61,34 +50,13 @@ func (d *policyDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 				Description: "The list of categories the policy belongs to.",
 				Computed:    true,
 			},
-			"mode": schema.StringAttribute{
-				Description: "The policy mode.",
-				Computed:    true,
-			},
-			"resource_type": schema.StringAttribute{
-				Description: "The resource type that the policy applies to.",
-				Computed:    true,
-			},
-			"path": schema.StringAttribute{
-				Description: "The path of the policy in the source repository.",
-				Computed:    true,
-			},
-			"source_json": schema.StringAttribute{
-				Description: "The policy source in JSON format.",
-				Computed:    true,
-			},
-			"source_yaml": schema.StringAttribute{
-				Description: "The policy source in YAML format.",
-				Computed:    true,
-			},
-			"system": schema.BoolAttribute{
-				Description: "Whether this is a system policy.",
-				Computed:    true,
-			},
-			"unqualified_name": schema.StringAttribute{
-				Description: "The policy name without namespace prefix.",
-				Computed:    true,
-			},
+			"mode":             schemahelpers.ComputedString("The policy mode."),
+			"resource_type":    schemahelpers.ComputedString("The resource type that the policy applies to."),
+			"path":             schemahelpers.ComputedString("The path of the policy in the source repository."),
+			"source_json":      schemahelpers.ComputedString("The policy source in JSON format."),
+			"source_yaml":      schemahelpers.ComputedString("The policy source in YAML format."),
+			"system":           schemahelpers.ComputedBool("Whether this is a system policy."),
+			"unqualified_name": schemahelpers.ComputedString("The policy name without namespace prefix."),
 		},
 	}
 }

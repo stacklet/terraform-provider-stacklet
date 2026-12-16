@@ -16,6 +16,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -37,13 +38,7 @@ func (r *accountDiscoveryGCPResource) Schema(_ context.Context, _ resource.Schem
 		DeprecationMessage: "GCP account discovery is now configured via stacklet_gcp_integration.",
 		Description:        "Manage an account discovery configuration for GCP.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account discovery configuration.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the account discovery configuration."),
 			"name": schema.StringAttribute{
 				Description: "The unique name of the account discovery configuration.",
 				Required:    true,
@@ -51,10 +46,7 @@ func (r *accountDiscoveryGCPResource) Schema(_ context.Context, _ resource.Schem
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"description": schema.StringAttribute{
-				Description: "Human-readable notes about the account discovery configuration.",
-				Optional:    true,
-			},
+			"description": schemahelpers.OptionalString("Human-readable notes about the account discovery configuration."),
 			"suspended": schema.BoolAttribute{
 				Description: "Whether the discovery schedule is suspended.",
 				Optional:    true,
@@ -79,10 +71,7 @@ func (r *accountDiscoveryGCPResource) Schema(_ context.Context, _ resource.Schem
 				Required:    true,
 				WriteOnly:   true,
 			},
-			"credential_json_wo_version": schema.StringAttribute{
-				Description: "The version for key GCP service account key file. Must be changed to update credential_json_wo.",
-				Required:    true,
-			},
+			"credential_json_wo_version": schemahelpers.RequiredString("The version for key GCP service account key file. Must be changed to update credential_json_wo."),
 			"org_id": schema.StringAttribute{
 				Description: "The GCP organization ID.",
 				Required:    true,
@@ -90,22 +79,10 @@ func (r *accountDiscoveryGCPResource) Schema(_ context.Context, _ resource.Schem
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"client_email": schema.StringAttribute{
-				Description: "The client email for the configuration.",
-				Computed:    true,
-			},
-			"client_id": schema.StringAttribute{
-				Description: "The client ID for the configuration.",
-				Computed:    true,
-			},
-			"project_id": schema.StringAttribute{
-				Description: "The project ID for the configuration.",
-				Computed:    true,
-			},
-			"private_key_id": schema.StringAttribute{
-				Description: "The private key ID.",
-				Computed:    true,
-			},
+			"client_email":   schemahelpers.ComputedString("The client email for the configuration."),
+			"client_id":      schemahelpers.ComputedString("The client ID for the configuration."),
+			"project_id":     schemahelpers.ComputedString("The project ID for the configuration."),
+			"private_key_id": schemahelpers.ComputedString("The private key ID."),
 		},
 	}
 }

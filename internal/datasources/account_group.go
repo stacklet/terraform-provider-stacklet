@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,39 +27,14 @@ func (d *accountGroupDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 	resp.Schema = schema.Schema{
 		Description: "Retrieve an account group by UUID or name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account group.",
-				Computed:    true,
-			},
-			"uuid": schema.StringAttribute{
-				Description: "The UUID of the account group, alternative to the name.",
-				Optional:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the account group, alternative to the UUID.",
-				Optional:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "The description of the account group.",
-				Computed:    true,
-			},
-			"dynamic_filter": schema.StringAttribute{
-				Description: "Dynamic filter for accounts matching. Null means not dynamic, empty string matches all accounts.",
-				Computed:    true,
-			},
-			"cloud_provider": schema.StringAttribute{
-				Description: "The cloud provider for the account group.",
-				Computed:    true,
-			},
-			"regions": schema.ListAttribute{
-				Description: "The regions for the account group.",
-				Computed:    true,
-				ElementType: types.StringType,
-			},
-			"role_assignment_target": schema.StringAttribute{
-				Description: "An opaque identifier for role assignments. Use this value when assigning roles to this resource.",
-				Computed:    true,
-			},
+			"id":                     schemahelpers.ComputedString("The GraphQL Node ID of the account group."),
+			"uuid":                   schemahelpers.OptionalString("The UUID of the account group, alternative to the name."),
+			"name":                   schemahelpers.OptionalString("The name of the account group, alternative to the UUID."),
+			"description":            schemahelpers.ComputedString("The description of the account group."),
+			"dynamic_filter":         schemahelpers.ComputedString("Dynamic filter for accounts matching. Null means not dynamic, empty string matches all accounts."),
+			"cloud_provider":         schemahelpers.ComputedString("The cloud provider for the account group."),
+			"regions":                schemahelpers.ComputedStrings("The regions for the account group."),
+			"role_assignment_target": schemahelpers.ComputedString("An opaque identifier for role assignments. Use this value when assigning roles to this resource."),
 		},
 	}
 }

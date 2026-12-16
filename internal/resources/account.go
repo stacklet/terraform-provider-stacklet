@@ -16,6 +16,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemavalidate"
 )
 
@@ -37,13 +38,7 @@ func (r *accountResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 	resp.Schema = schema.Schema{
 		Description: "Manage a Stacklet account with a specific cloud provider.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the account."),
 			"key": schema.StringAttribute{
 				Description: "The cloud specific identifier for the account (e.g., AWS account ID, GCP project ID, Azure subscription UUID).",
 				Required:    true,
@@ -51,18 +46,9 @@ func (r *accountResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The display name for the account.",
-				Required:    true,
-			},
-			"short_name": schema.StringAttribute{
-				Description: "The short name for the account.",
-				Optional:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "More detailed information about the account.",
-				Optional:    true,
-			},
+			"name":        schemahelpers.RequiredString("The display name for the account."),
+			"short_name":  schemahelpers.OptionalString("The short name for the account."),
+			"description": schemahelpers.OptionalString("More detailed information about the account."),
 			"cloud_provider": schema.StringAttribute{
 				Description: "The cloud provider for the account (aws, azure, gcp, kubernetes, or tencentcloud).",
 				Required:    true,
@@ -78,10 +64,7 @@ func (r *accountResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				Optional:    true,
 				Computed:    true,
 			},
-			"email": schema.StringAttribute{
-				Description: "The email contact address for the account.",
-				Optional:    true,
-			},
+			"email": schemahelpers.OptionalString("The email contact address for the account."),
 			"security_context_wo": schema.StringAttribute{
 				Description: "The input value for the security context for the account.",
 				Optional:    true,
@@ -98,15 +81,9 @@ func (r *accountResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					stringvalidator.AlsoRequires(path.MatchRoot("security_context_wo")),
 				},
 			},
-			"security_context": schema.StringAttribute{
-				Description: "The security context for the account, as returned by the API.",
-				Computed:    true,
-			},
+			"security_context": schemahelpers.ComputedString("The security context for the account, as returned by the API."),
 
-			"variables": schema.StringAttribute{
-				Description: "JSON encoded dict of values used for policy templating.",
-				Optional:    true,
-			},
+			"variables": schemahelpers.OptionalString("JSON encoded dict of values used for policy templating."),
 		},
 	}
 }

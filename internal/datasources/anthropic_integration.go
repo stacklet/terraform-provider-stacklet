@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -30,18 +31,9 @@ func (d *anthropicIntegrationDataSource) Schema(_ context.Context, _ datasource.
 		Description: "Retrieve an Anthropic integration.\n\n" +
 			"The admin key is never returned by the API, and `configured` reports whether it holds one.\n",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the Anthropic integration.",
-				Computed:    true,
-			},
-			"org_id": schema.StringAttribute{
-				Description: "The ID of the Anthropic organization.",
-				Required:    true,
-			},
-			"configured": schema.BoolAttribute{
-				Description: "Whether the API holds an admin key.",
-				Computed:    true,
-			},
+			"id":         schemahelpers.ComputedString("The GraphQL Node ID of the Anthropic integration."),
+			"org_id":     schemahelpers.RequiredString("The ID of the Anthropic organization."),
+			"configured": schemahelpers.ComputedBool("Whether the API holds an admin key."),
 		},
 	}
 }

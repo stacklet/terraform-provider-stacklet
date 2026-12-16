@@ -14,6 +14,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -37,13 +38,7 @@ func (r *configurationProfileSymphonyResource) Schema(_ context.Context, _ resou
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -51,28 +46,16 @@ The profile is global, adding multiple resources of this kind will cause them to
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"agent_domain": schema.StringAttribute{
-				Description: "The Symphony agent domain.",
-				Required:    true,
-			},
-			"service_account": schema.StringAttribute{
-				Description: "The Symphony service account.",
-				Required:    true,
-			},
-			"private_key": schema.StringAttribute{
-				Description: "The encrypted value for the account private key, returned from the API.",
-				Computed:    true,
-			},
+			"agent_domain":    schemahelpers.RequiredString("The Symphony agent domain."),
+			"service_account": schemahelpers.RequiredString("The Symphony service account."),
+			"private_key":     schemahelpers.ComputedString("The encrypted value for the account private key, returned from the API."),
 			"private_key_wo": schema.StringAttribute{
 				Description: "The input value for the account private key.",
 				Required:    true,
 				Sensitive:   true,
 				WriteOnly:   true,
 			},
-			"private_key_wo_version": schema.StringAttribute{
-				Description: "The version for the private key. Must be changed to update private_key_wo.",
-				Required:    true,
-			},
+			"private_key_wo_version": schemahelpers.RequiredString("The version for the private key. Must be changed to update private_key_wo."),
 		},
 	}
 }

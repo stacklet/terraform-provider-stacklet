@@ -14,6 +14,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -43,13 +44,7 @@ The admin key is write-only: it is sent to the API and never returned by it, so 
 An import brings in the integration but not the key version, for the same reason. The first apply after an import therefore sends whatever admin_key_wo holds, replacing the stored key.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the Anthropic integration.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the Anthropic integration."),
 			"org_id": schema.StringAttribute{
 				Description: "The ID of the Anthropic organization, as shown in the Claude Console's organization settings. The admin key must belong to it. Changing it replaces the integration.",
 				Required:    true,
@@ -57,10 +52,7 @@ An import brings in the integration but not the key version, for the same reason
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"configured": schema.BoolAttribute{
-				Description: "Whether the API holds an admin key. This is how to tell, since the key is never returned.",
-				Computed:    true,
-			},
+			"configured": schemahelpers.ComputedBool("Whether the API holds an admin key. This is how to tell, since the key is never returned."),
 			// After this, write-only secrets and associated trigger attrs.
 			"admin_key_wo": schema.StringAttribute{
 				Description: "An Anthropic Admin API key for the organization. Anthropic only shows an admin key when it is created, so keep it somewhere it can be read from, such as a secrets manager.",
@@ -68,10 +60,7 @@ An import brings in the integration but not the key version, for the same reason
 				Sensitive:   true,
 				WriteOnly:   true,
 			},
-			"admin_key_wo_version": schema.StringAttribute{
-				Description: "The version for the admin key. Must be changed to update admin_key_wo.",
-				Required:    true,
-			},
+			"admin_key_wo_version": schemahelpers.RequiredString("The version for the admin key. Must be changed to update admin_key_wo."),
 		},
 	}
 }

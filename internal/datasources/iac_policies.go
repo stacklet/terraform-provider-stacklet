@@ -10,9 +10,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/iac"
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -53,23 +53,10 @@ func (d *iacPoliciesDataSource) Schema(ctx context.Context, req datasource.Schem
 				Computed:    true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
-						"name": schema.StringAttribute{
-							Description: "The name of the policy.",
-							Computed:    true,
-						},
-						"source": schema.StringAttribute{
-							Description: "The name of the policy source the policy comes from.",
-							Computed:    true,
-						},
-						"resources": schema.ListAttribute{
-							Description: "The resource types the policy applies to.",
-							Computed:    true,
-							ElementType: types.StringType,
-						},
-						"severity": schema.StringAttribute{
-							Description: "The severity of the policy.",
-							Computed:    true,
-						},
+						"name":      schemahelpers.ComputedString("The name of the policy."),
+						"source":    schemahelpers.ComputedString("The name of the policy source the policy comes from."),
+						"resources": schemahelpers.ComputedStrings("The resource types the policy applies to."),
+						"severity":  schemahelpers.ComputedString("The severity of the policy."),
 					},
 				},
 			},

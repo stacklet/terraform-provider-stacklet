@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -23,16 +23,6 @@ func (d *azureIntegrationDataSource) Metadata(_ context.Context, req datasource.
 	resp.TypeName = req.ProviderTypeName + "_azure_integration"
 }
 
-// computedString returns a computed-only string attribute.
-func computedString(description string) schema.StringAttribute {
-	return schema.StringAttribute{Description: description, Computed: true}
-}
-
-// computedStrings returns a computed-only list of strings attribute.
-func computedStrings(description string) schema.ListAttribute {
-	return schema.ListAttribute{Description: description, Computed: true, ElementType: types.StringType}
-}
-
 // computedIDNameList returns a computed-only list of objects with id and name.
 func computedIDNameList(description string) schema.ListNestedAttribute {
 	return schema.ListNestedAttribute{
@@ -40,8 +30,8 @@ func computedIDNameList(description string) schema.ListNestedAttribute {
 		Computed:    true,
 		NestedObject: schema.NestedAttributeObject{
 			Attributes: map[string]schema.Attribute{
-				"id":   computedString("The ID."),
-				"name": computedString("The name."),
+				"id":   schemahelpers.ComputedString("The ID."),
+				"name": schemahelpers.ComputedString("The name."),
 			},
 		},
 	}
@@ -51,14 +41,8 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about an Azure integration.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the Azure integration.",
-				Computed:    true,
-			},
-			"key": schema.StringAttribute{
-				Description: "The key identifying the Azure integration.",
-				Required:    true,
-			},
+			"id":  schemahelpers.ComputedString("The GraphQL Node ID of the Azure integration."),
+			"key": schemahelpers.RequiredString("The key identifying the Azure integration."),
 			"customer_config": schema.SingleNestedAttribute{
 				Description: "Customer-provided configuration returned by the API.",
 				Computed:    true,
@@ -67,17 +51,17 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Description: "Where Stacklet resources will be deployed.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"resource_location": computedString("The Azure location for Stacklet resources."),
-							"resource_prefix":   computedString("The prefix prepended to all Stacklet-managed resource names."),
+							"resource_location": schemahelpers.ComputedString("The Azure location for Stacklet resources."),
+							"resource_prefix":   schemahelpers.ComputedString("The prefix prepended to all Stacklet-managed resource names."),
 						},
 					},
 					"tenant": schema.SingleNestedAttribute{
 						Description: "The Entra tenant Stacklet will manage, and the scope within it.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"id":                   computedString("The Entra tenant ID."),
-							"management_group_ids": computedStrings("Management groups to manage within the tenant."),
-							"subscription_ids":     computedStrings("Individual subscriptions to manage within the tenant."),
+							"id":                   schemahelpers.ComputedString("The Entra tenant ID."),
+							"management_group_ids": schemahelpers.ComputedStrings("Management groups to manage within the tenant."),
+							"subscription_ids":     schemahelpers.ComputedStrings("Individual subscriptions to manage within the tenant."),
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{
@@ -85,9 +69,9 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"storage_account_id": computedString("The resource ID of the storage account."),
-								"container":          computedString("The name of the blob container."),
-								"path":               computedString("The location of the exports within the container."),
+								"storage_account_id": schemahelpers.ComputedString("The resource ID of the storage account."),
+								"container":          schemahelpers.ComputedString("The name of the blob container."),
+								"path":               schemahelpers.ComputedString("The location of the exports within the container."),
 							},
 						},
 					},
@@ -96,8 +80,8 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"name":        computedString("The security context name."),
-								"extra_roles": computedStrings("Additional Azure roles to grant for this context."),
+								"name":        schemahelpers.ComputedString("The security context name."),
+								"extra_roles": schemahelpers.ComputedStrings("Additional Azure roles to grant for this context."),
 							},
 						},
 					},
@@ -105,10 +89,10 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Description: "Terraform module to deploy this integration, computed by Stacklet.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"repository_url": computedString("The Terraform module repository URL."),
-							"source":         computedString("The Terraform module source."),
-							"version":        computedString("The Terraform module version."),
-							"variables_json": computedString("The Terraform module variables as JSON."),
+							"repository_url": schemahelpers.ComputedString("The Terraform module repository URL."),
+							"source":         schemahelpers.ComputedString("The Terraform module source."),
+							"version":        schemahelpers.ComputedString("The Terraform module version."),
+							"variables_json": schemahelpers.ComputedString("The Terraform module variables as JSON."),
 						},
 					},
 				},
@@ -121,34 +105,34 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Description: "Where the Stacklet resources are deployed, and their federation.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"tenant_id":       computedString("The Entra tenant hosting Stacklet infrastructure."),
-							"subscription_id": computedString("The subscription hosting Stacklet infrastructure."),
-							"resource_group":  computedString("The resource group holding Stacklet infrastructure."),
-							"location":        computedString("The Azure location of Stacklet infrastructure."),
+							"tenant_id":       schemahelpers.ComputedString("The Entra tenant hosting Stacklet infrastructure."),
+							"subscription_id": schemahelpers.ComputedString("The subscription hosting Stacklet infrastructure."),
+							"resource_group":  schemahelpers.ComputedString("The resource group holding Stacklet infrastructure."),
+							"location":        schemahelpers.ComputedString("The Azure location of Stacklet infrastructure."),
 							"wif": schema.SingleNestedAttribute{
 								Description: "Federation configuration for AWS identities.",
 								Computed:    true,
 								Attributes: map[string]schema.Attribute{
-									"issuer_url": computedString("The issuer of the AWS identity tokens that the federated credentials trust."),
+									"issuer_url": schemahelpers.ComputedString("The issuer of the AWS identity tokens that the federated credentials trust."),
 									"principals": schema.SingleNestedAttribute{
 										Description: "Federated identity client IDs by role.",
 										Computed:    true,
 										Attributes: map[string]schema.Attribute{
-											"read_only":  computedString("Client ID of the identity assumed for read-only resource sync."),
-											"cost_query": computedString("Client ID of the identity assumed for cost queries."),
+											"read_only":  schemahelpers.ComputedString("Client ID of the identity assumed for read-only resource sync."),
+											"cost_query": schemahelpers.ComputedString("Client ID of the identity assumed for cost queries."),
 										},
 									},
 								},
 							},
-							"baseline_roles": computedStrings("Roles applied to all security contexts."),
+							"baseline_roles": schemahelpers.ComputedStrings("Roles applied to all security contexts."),
 						},
 					},
 					"tenant": schema.SingleNestedAttribute{
 						Description: "The accessible Entra tenant.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"id":                computedString("The Entra tenant ID."),
-							"domain":            computedString("The primary domain of the tenant."),
+							"id":                schemahelpers.ComputedString("The Entra tenant ID."),
+							"domain":            schemahelpers.ComputedString("The primary domain of the tenant."),
 							"management_groups": computedIDNameList("Accessible management groups."),
 							"subscriptions":     computedIDNameList("Accessible subscriptions."),
 						},
@@ -158,10 +142,10 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"storage_account_id": computedString("The resource ID of the storage account."),
-								"container":          computedString("The name of the blob container."),
-								"path":               computedString("The location of the exports within the container."),
-								"container_url":      computedString("The URL of the blob container."),
+								"storage_account_id": schemahelpers.ComputedString("The resource ID of the storage account."),
+								"container":          schemahelpers.ComputedString("The name of the blob container."),
+								"path":               schemahelpers.ComputedString("The location of the exports within the container."),
+								"container_url":      schemahelpers.ComputedString("The URL of the blob container."),
 							},
 						},
 					},
@@ -169,15 +153,15 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Description: "The identity with which the relay forwards events.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"tenant_id":  computedString("The Entra tenant issuing the relay's tokens."),
-							"issuer_url": computedString("The issuer of the relay's identity tokens."),
-							"audience":   computedString("The audience of the relay's identity tokens."),
+							"tenant_id":  schemahelpers.ComputedString("The Entra tenant issuing the relay's tokens."),
+							"issuer_url": schemahelpers.ComputedString("The issuer of the relay's identity tokens."),
+							"audience":   schemahelpers.ComputedString("The audience of the relay's identity tokens."),
 							"identity": schema.SingleNestedAttribute{
 								Description: "The managed identity of the relay.",
 								Computed:    true,
 								Attributes: map[string]schema.Attribute{
-									"client_id":    computedString("The client ID of the identity."),
-									"principal_id": computedString("The object ID of the identity."),
+									"client_id":    schemahelpers.ComputedString("The client ID of the identity."),
+									"principal_id": schemahelpers.ComputedString("The object ID of the identity."),
 								},
 							},
 						},
@@ -187,13 +171,13 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"name":        computedString("The security context name."),
-								"extra_roles": computedStrings("Azure roles granted in addition to the baseline ones."),
-								"principal":   computedString("The Azure identity granted these roles."),
+								"name":        schemahelpers.ComputedString("The security context name."),
+								"extra_roles": schemahelpers.ComputedStrings("Azure roles granted in addition to the baseline ones."),
+								"principal":   schemahelpers.ComputedString("The Azure identity granted these roles."),
 							},
 						},
 					},
-					"roundtrip_digest": computedString("Digest of the customer config at deployment time."),
+					"roundtrip_digest": schemahelpers.ComputedString("Digest of the customer config at deployment time."),
 				},
 			},
 		},

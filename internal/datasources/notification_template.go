@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,14 +27,8 @@ func (d *notificationTemplateDataSource) Schema(_ context.Context, _ datasource.
 	resp.Schema = schema.Schema{
 		Description: "Fetch a notification template by name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the template.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the template.",
-				Required:    true,
-			},
+			"id":   schemahelpers.ComputedString("The GraphQL Node ID of the template."),
+			"name": schemahelpers.RequiredString("The name of the template."),
 			"description": schema.StringAttribute{
 				Description: "The description of the template.",
 				Optional:    true,
@@ -44,10 +39,7 @@ func (d *notificationTemplateDataSource) Schema(_ context.Context, _ datasource.
 				Optional:    true,
 				Computed:    true,
 			},
-			"content": schema.StringAttribute{
-				Description: "The template content.",
-				Computed:    true,
-			},
+			"content": schemahelpers.ComputedString("The template content."),
 		},
 	}
 }

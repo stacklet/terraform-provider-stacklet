@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,46 +27,19 @@ func (d *configurationProfileEmailDataSource) Schema(_ context.Context, _ dataso
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the email configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
-			"from": schema.StringAttribute{
-				Description: "The email from field value.",
-				Computed:    true,
-			},
-			"ses_region": schema.StringAttribute{
-				Description: "The SES region in use.",
-				Computed:    true,
-			},
+			"id":         schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile":    schemahelpers.ComputedString("The profile name."),
+			"from":       schemahelpers.ComputedString("The email from field value."),
+			"ses_region": schemahelpers.ComputedString("The SES region in use."),
 			"smtp": schema.SingleNestedAttribute{
 				Description: "SMTP configuration.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"server": schema.StringAttribute{
-						Description: "SMTP server hostname or IP address.",
-						Computed:    true,
-					},
-					"port": schema.StringAttribute{
-						Description: "SMTP server port.",
-						Computed:    true,
-					},
-					"ssl": schema.BoolAttribute{
-						Description: "Whether SSL/TLS is enabled.",
-						Computed:    true,
-					},
-					"username": schema.StringAttribute{
-						Description: "Authentication username.",
-						Computed:    true,
-					},
-					"password": schema.StringAttribute{
-						Description: "Authentication password (encrypted).",
-						Computed:    true,
-					},
+					"server":   schemahelpers.ComputedString("SMTP server hostname or IP address."),
+					"port":     schemahelpers.ComputedString("SMTP server port."),
+					"ssl":      schemahelpers.ComputedBool("Whether SSL/TLS is enabled."),
+					"username": schemahelpers.ComputedString("Authentication username."),
+					"password": schemahelpers.ComputedString("Authentication password (encrypted)."),
 				},
 			},
 		},

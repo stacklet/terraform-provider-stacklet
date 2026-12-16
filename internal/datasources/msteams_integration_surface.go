@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,18 +27,9 @@ func (d *msteamsIntegrationSurfaceDataSource) Schema(_ context.Context, _ dataso
 	resp.Schema = schema.Schema{
 		Description: "Retrieve Microsoft Teams integration configuration details.",
 		Attributes: map[string]schema.Attribute{
-			"bot_endpoint": schema.StringAttribute{
-				Description: "The bot endpoint URL for the MS Teams integration.",
-				Computed:    true,
-			},
-			"wif_issuer_url": schema.StringAttribute{
-				Description: "The AWS Workload Identity Federation (WIF) issuer URL.",
-				Computed:    true,
-			},
-			"trust_role_arn": schema.StringAttribute{
-				Description: "The ARN for the AWS IAM role that generates WIF tokens for Azure AD authentication.",
-				Computed:    true,
-			},
+			"bot_endpoint":   schemahelpers.ComputedString("The bot endpoint URL for the MS Teams integration."),
+			"wif_issuer_url": schemahelpers.ComputedString("The AWS Workload Identity Federation (WIF) issuer URL."),
+			"trust_role_arn": schemahelpers.ComputedString("The ARN for the AWS IAM role that generates WIF tokens for Azure AD authentication."),
 		},
 	}
 }

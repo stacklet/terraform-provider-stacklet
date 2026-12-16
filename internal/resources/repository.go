@@ -17,6 +17,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -39,13 +40,7 @@ func (r *repositoryResource) Schema(ctx context.Context, req resource.SchemaRequ
 	resp.Schema = schema.Schema{
 		Description: "Manages a Stacklet repository.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL node ID.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL node ID."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the repository.",
 				Computed:    true,
@@ -60,10 +55,7 @@ func (r *repositoryResource) Schema(ctx context.Context, req resource.SchemaRequ
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The human-readable name of the repository.",
-				Required:    true,
-			},
+			"name": schemahelpers.RequiredString("The human-readable name of the repository."),
 			"description": schema.StringAttribute{
 				Description: "An optional description of the repository.",
 				Optional:    true,
@@ -90,22 +82,10 @@ func (r *repositoryResource) Schema(ctx context.Context, req resource.SchemaRequ
 				Optional:    true,
 				Computed:    true,
 			},
-			"has_auth_token": schema.BoolAttribute{
-				Description: "Whether auth_token_wo has a value set.",
-				Computed:    true,
-			},
-			"ssh_public_key": schema.StringAttribute{
-				Description: "The public key associated with the value set via ssh_private_key_wo.",
-				Computed:    true,
-			},
-			"has_ssh_private_key": schema.BoolAttribute{
-				Description: "Whether ssh_private_key_wo has a value set.",
-				Computed:    true,
-			},
-			"has_ssh_passphrase": schema.BoolAttribute{
-				Description: "Whether ssh_passphrase_wo has a value set.",
-				Computed:    true,
-			},
+			"has_auth_token":      schemahelpers.ComputedBool("Whether auth_token_wo has a value set."),
+			"ssh_public_key":      schemahelpers.ComputedString("The public key associated with the value set via ssh_private_key_wo."),
+			"has_ssh_private_key": schemahelpers.ComputedBool("Whether ssh_private_key_wo has a value set."),
+			"has_ssh_passphrase":  schemahelpers.ComputedBool("Whether ssh_passphrase_wo has a value set."),
 			// After this, write-only secrets and associated trigger attrs.
 			"auth_token_wo": schema.StringAttribute{
 				Description: "User password/token, or IAM role, to access the remote repository.",

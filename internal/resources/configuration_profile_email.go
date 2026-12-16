@@ -17,6 +17,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -40,13 +41,7 @@ func (r *configurationProfileEmailResource) Schema(_ context.Context, _ resource
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -54,38 +49,20 @@ The profile is global, adding multiple resources of this kind will cause them to
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"from": schema.StringAttribute{
-				Description: "The email from field value.",
-				Required:    true,
-			},
-			"ses_region": schema.StringAttribute{
-				Description: "AWS SES region to use for sending emails.",
-				Optional:    true,
-			},
+			"from":       schemahelpers.RequiredString("The email from field value."),
+			"ses_region": schemahelpers.OptionalString("AWS SES region to use for sending emails."),
 			"smtp": schema.SingleNestedAttribute{
 				Description: "SMTP configuration.",
 				Optional:    true,
 				Attributes: map[string]schema.Attribute{
-					"server": schema.StringAttribute{
-						Description: "SMTP server hostname or IP address.",
-						Required:    true,
-					},
-					"port": schema.StringAttribute{
-						Description: "SMTP server port.",
-						Required:    true,
-					},
+					"server": schemahelpers.RequiredString("SMTP server hostname or IP address."),
+					"port":   schemahelpers.RequiredString("SMTP server port."),
 					"ssl": schema.BoolAttribute{
 						Description: "Whether SSL/TLS is enabled.",
 						Optional:    true,
 					},
-					"username": schema.StringAttribute{
-						Description: "Authentication username.",
-						Optional:    true,
-					},
-					"password": schema.StringAttribute{
-						Description: "Authentication password (encrypted), returned by the API.",
-						Computed:    true,
-					},
+					"username": schemahelpers.OptionalString("Authentication username."),
+					"password": schemahelpers.ComputedString("Authentication password (encrypted), returned by the API."),
 					"password_wo": schema.StringAttribute{
 						Description: "Input value for authentication password.",
 						Optional:    true,

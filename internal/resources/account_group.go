@@ -16,6 +16,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 	"github.com/stacklet/terraform-provider-stacklet/internal/planmodifiers"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemadefault"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemavalidate"
 )
@@ -38,13 +39,7 @@ func (r *accountGroupResource) Schema(_ context.Context, _ resource.SchemaReques
 	resp.Schema = schema.Schema{
 		Description: "Manages an account group.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account group.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the account group."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the account group.",
 				Computed:    true,
@@ -52,14 +47,8 @@ func (r *accountGroupResource) Schema(_ context.Context, _ resource.SchemaReques
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the account group.",
-				Required:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "The description of the account group.",
-				Optional:    true,
-			},
+			"name":        schemahelpers.RequiredString("The name of the account group."),
+			"description": schemahelpers.OptionalString("The description of the account group."),
 			"dynamic_filter": schema.StringAttribute{
 				Description: "Dynamic filter for accounts matching. Null means not dynamic, empty string matches all accounts.",
 				Optional:    true,

@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -29,23 +30,14 @@ func (d *iacPolicyCollectionDataSource) Schema(ctx context.Context, req datasour
 	resp.Schema = schema.Schema{
 		Description: "Fetch a Stacklet IaC policy collection, a set of IaC policies to evaluate.",
 		Attributes: map[string]schema.Attribute{
-			"name": schema.StringAttribute{
-				Description: "The name of the policy collection.",
-				Required:    true,
-			},
+			"name": schemahelpers.RequiredString("The name of the policy collection."),
 			"policies": schema.SetAttribute{
 				Description: "The names of policies in the collection.",
 				Computed:    true,
 				ElementType: types.StringType,
 			},
-			"is_default": schema.BoolAttribute{
-				Description: "Whether the collection is a default, applied to projects that have no policy collections assigned.",
-				Computed:    true,
-			},
-			"is_mirror": schema.BoolAttribute{
-				Description: "Whether the collection mirrors the policies of a policy source.",
-				Computed:    true,
-			},
+			"is_default": schemahelpers.ComputedBool("Whether the collection is a default, applied to projects that have no policy collections assigned."),
+			"is_mirror":  schemahelpers.ComputedBool("Whether the collection mirrors the policies of a policy source."),
 		},
 	}
 }

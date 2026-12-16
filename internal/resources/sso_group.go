@@ -13,6 +13,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -33,13 +34,7 @@ func (r *ssoGroupResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 	resp.Schema = schema.Schema{
 		Description: "Manages an SSO group.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the SSO group.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the SSO group."),
 			"name": schema.StringAttribute{
 				Description: "The name identifying the group in the external SSO provider.",
 				Required:    true,
@@ -47,10 +42,7 @@ func (r *ssoGroupResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the SSO group.",
-				Optional:    true,
-			},
+			"display_name": schemahelpers.OptionalString("The display name of the SSO group."),
 			"role_assignment_principal": schema.StringAttribute{
 				Description: "An opaque principal identifier for role assignments. Use this value when creating role assignments.",
 				Computed:    true,

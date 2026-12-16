@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,34 +27,13 @@ func (d *configurationProfileServiceNowDataSource) Schema(_ context.Context, _ d
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the ServiceNow configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
-			"endpoint": schema.StringAttribute{
-				Description: "The ServiceNow instance endpoint.",
-				Computed:    true,
-			},
-			"username": schema.StringAttribute{
-				Description: "The ServiceNow instance authentication username.",
-				Computed:    true,
-			},
-			"password": schema.StringAttribute{
-				Description: "The encrypted value for the ServiceNow instance authentication password.",
-				Computed:    true,
-			},
-			"issue_type": schema.StringAttribute{
-				Description: "The type of issue to use for tickets.",
-				Computed:    true,
-			},
-			"closed_state": schema.StringAttribute{
-				Description: "The state for closed tickets.",
-				Computed:    true,
-			},
+			"id":           schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile":      schemahelpers.ComputedString("The profile name."),
+			"endpoint":     schemahelpers.ComputedString("The ServiceNow instance endpoint."),
+			"username":     schemahelpers.ComputedString("The ServiceNow instance authentication username."),
+			"password":     schemahelpers.ComputedString("The encrypted value for the ServiceNow instance authentication password."),
+			"issue_type":   schemahelpers.ComputedString("The type of issue to use for tickets."),
+			"closed_state": schemahelpers.ComputedString("The state for closed tickets."),
 		},
 	}
 }

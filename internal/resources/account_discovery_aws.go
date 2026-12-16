@@ -15,6 +15,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -35,13 +36,7 @@ func (r *accountDiscoveryAWSResource) Schema(_ context.Context, _ resource.Schem
 	resp.Schema = schema.Schema{
 		Description: "Manage an account discovery configuration for AWS.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account discovery configuration.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the account discovery configuration."),
 			"name": schema.StringAttribute{
 				Description: "The unique name of the account discovery configuration.",
 				Required:    true,
@@ -49,10 +44,7 @@ func (r *accountDiscoveryAWSResource) Schema(_ context.Context, _ resource.Schem
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"description": schema.StringAttribute{
-				Description: "Human-readable notes about the account discovery configuration.",
-				Optional:    true,
-			},
+			"description": schemahelpers.OptionalString("Human-readable notes about the account discovery configuration."),
 			"suspended": schema.BoolAttribute{
 				Description: "Whether the discovery schedule is suspended.",
 				Optional:    true,
@@ -69,14 +61,8 @@ func (r *accountDiscoveryAWSResource) Schema(_ context.Context, _ resource.Schem
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"member_role": schema.StringAttribute{
-				Description: "IAM role ARN template for AssetDB.",
-				Required:    true,
-			},
-			"custodian_role": schema.StringAttribute{
-				Description: "IAM role name or template for Cloud Custodian.",
-				Required:    true,
-			},
+			"member_role":    schemahelpers.RequiredString("IAM role ARN template for AssetDB."),
+			"custodian_role": schemahelpers.RequiredString("IAM role name or template for Cloud Custodian."),
 			"org_id": schema.StringAttribute{
 				Description: "The organization ID.",
 				Computed:    true,

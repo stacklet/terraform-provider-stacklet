@@ -19,6 +19,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemadefault"
 )
 
@@ -49,13 +50,7 @@ func (r *configurationProfileSlackResource) Schema(_ context.Context, _ resource
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -70,10 +65,7 @@ The profile is global, adding multiple resources of this kind will cause them to
 				Computed:    true,
 				Default:     schemadefault.EmptyListDefault(types.StringType),
 			},
-			"token": schema.StringAttribute{
-				Description: "The encrypted value for the token, returned by the API.",
-				Computed:    true,
-			},
+			"token": schemahelpers.ComputedString("The encrypted value for the token, returned by the API."),
 			"token_wo": schema.StringAttribute{
 				Description: "The input value for the token.",
 				Optional:    true,
@@ -100,24 +92,15 @@ The profile is global, adding multiple resources of this kind will cause them to
 				},
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"name": schema.StringAttribute{
-							Description: "The webhook name.",
-							Required:    true,
-						},
-						"url": schema.StringAttribute{
-							Description: "The encrypted webhook URL returned by the API.",
-							Computed:    true,
-						},
+						"name": schemahelpers.RequiredString("The webhook name."),
+						"url":  schemahelpers.ComputedString("The encrypted webhook URL returned by the API."),
 						"url_wo": schema.StringAttribute{
 							Description: "The input value for the webhook URL.",
 							Required:    true,
 							Sensitive:   true,
 							WriteOnly:   true,
 						},
-						"url_wo_version": schema.StringAttribute{
-							Description: "The version for the webhook URL. Must be changed to update url_wo.",
-							Required:    true,
-						},
+						"url_wo_version": schemahelpers.RequiredString("The version for the webhook URL. Must be changed to update url_wo."),
 					},
 				},
 			},

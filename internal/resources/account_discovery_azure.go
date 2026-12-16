@@ -15,6 +15,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -35,13 +36,7 @@ func (r *accountDiscoveryAzureResource) Schema(_ context.Context, _ resource.Sch
 	resp.Schema = schema.Schema{
 		Description: "Manage an account discovery configuration for Azure.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account discovery configuration.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the account discovery configuration."),
 			"name": schema.StringAttribute{
 				Description: "The unique name of the account discovery configuration.",
 				Required:    true,
@@ -49,10 +44,7 @@ func (r *accountDiscoveryAzureResource) Schema(_ context.Context, _ resource.Sch
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"description": schema.StringAttribute{
-				Description: "Human-readable notes about the account discovery configuration.",
-				Optional:    true,
-			},
+			"description": schemahelpers.OptionalString("Human-readable notes about the account discovery configuration."),
 			"suspended": schema.BoolAttribute{
 				Description: "Whether the discovery schedule is suspended.",
 				Optional:    true,
@@ -69,10 +61,7 @@ func (r *accountDiscoveryAzureResource) Schema(_ context.Context, _ resource.Sch
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"client_id": schema.StringAttribute{
-				Description: "The Azure client ID.",
-				Required:    true,
-			},
+			"client_id": schemahelpers.RequiredString("The Azure client ID."),
 			"client_secret_wo": schema.StringAttribute{
 				Description: "The Azure client secret. This is not stored in state and is only updated when client_id is changed.",
 				Required:    true,

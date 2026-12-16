@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,27 +28,15 @@ func (d *configurationProfileResourceOwnerDataSource) Schema(_ context.Context, 
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the resource owner configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
+			"id":      schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile": schemahelpers.ComputedString("The profile name."),
 			"default": schema.ListAttribute{
 				Description: "List of fallback notification addresses.",
 				ElementType: types.StringType,
 				Computed:    true,
 			},
-			"org_domain": schema.StringAttribute{
-				Description: "The organization domain to append to users for matching.",
-				Computed:    true,
-			},
-			"org_domain_tag": schema.StringAttribute{
-				Description: "The name of the tag to look up the organization domain.",
-				Computed:    true,
-			},
+			"org_domain":     schemahelpers.ComputedString("The organization domain to append to users for matching."),
+			"org_domain_tag": schemahelpers.ComputedString("The name of the tag to look up the organization domain."),
 			"tags": schema.ListAttribute{
 				Description: "List of tag names to look up the resource owner.",
 				ElementType: types.StringType,

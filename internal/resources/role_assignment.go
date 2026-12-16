@@ -13,6 +13,7 @@ import (
 
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -33,13 +34,7 @@ func (r *roleAssignmentResource) Schema(_ context.Context, _ resource.SchemaRequ
 	resp.Schema = schema.Schema{
 		Description: "Manages role assignments for principals (users or user groups) on targets (system, account groups, policy collections, or repositories). Role assignments grant specific permissions to principals on target resources.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The unique identifier of the role assignment.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The unique identifier of the role assignment."),
 			"role_name": schema.StringAttribute{
 				Description: "The name of the role to assign. Use the stacklet_role data source to find available roles.",
 				Required:    true,

@@ -15,6 +15,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemadefault"
 )
 
@@ -39,13 +40,7 @@ func (r *configurationProfileResourceOwnerResource) Schema(_ context.Context, _ 
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -60,14 +55,8 @@ The profile is global, adding multiple resources of this kind will cause them to
 				Computed:    true,
 				Default:     schemadefault.EmptyListDefault(types.StringType),
 			},
-			"org_domain": schema.StringAttribute{
-				Description: "The organization domain to append to users for matching.",
-				Optional:    true,
-			},
-			"org_domain_tag": schema.StringAttribute{
-				Description: "The name of the tag to look up the organization domain.",
-				Optional:    true,
-			},
+			"org_domain":     schemahelpers.OptionalString("The organization domain to append to users for matching."),
+			"org_domain_tag": schemahelpers.OptionalString("The name of the tag to look up the organization domain."),
 			"tags": schema.ListAttribute{
 				Description: "List of tag names to look up the resource owner.",
 				ElementType: types.StringType,
