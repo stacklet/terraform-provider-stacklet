@@ -58,6 +58,7 @@ var Resources = resources{
 	},
 	Unreleased: []func() resource.Resource{
 		newFactory(&anthropicIntegrationResource{}),
+		newFactory(&azureIntegrationResource{}),
 	},
 }
 

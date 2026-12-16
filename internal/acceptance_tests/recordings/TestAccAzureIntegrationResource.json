@@ -1,0 +1,435 @@
+{
+  "mutation ($input:DeleteAzureIntegrationInput!){deleteAzureIntegration(input: $input){problems{__typename,message}}}:{\"input\":{\"key\":\"test-azure-integration\"}}": [
+    {
+      "request": {
+        "query": "mutation ($input:DeleteAzureIntegrationInput!){deleteAzureIntegration(input: $input){problems{__typename,message}}}",
+        "variables": {
+          "input": {
+            "key": "test-azure-integration"
+          }
+        }
+      },
+      "response": {
+        "data": {
+          "deleteAzureIntegration": {
+            "problems": []
+          }
+        }
+      }
+    }
+  ],
+  "mutation ($input:UpsertAzureIntegrationInput!){upsertAzureIntegration(input: $input){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}:{\"input\":{\"accessConfigBlob\":null,\"customerConfig\":{\"costSources\":[{\"container\":\"exports\",\"path\":\"/monthly\",\"storageAccountId\":\"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}],\"infrastructure\":{\"resourceLocation\":\"eastus\",\"resourcePrefix\":\"stacklet\"},\"securityContexts\":[{\"extraRoles\":[\"Reader\"],\"name\":\"custom-ctx\"}],\"tenant\":{\"id\":\"11111111-1111-1111-1111-111111111111\",\"managementGroupIds\":[\"mg-1\"],\"subscriptionIds\":[\"22222222-2222-2222-2222-222222222222\"]}},\"key\":\"test-azure-integration\"}}": [
+    {
+      "request": {
+        "query": "mutation ($input:UpsertAzureIntegrationInput!){upsertAzureIntegration(input: $input){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "input": {
+            "accessConfigBlob": null,
+            "customerConfig": {
+              "costSources": [
+                {
+                  "container": "exports",
+                  "path": "/monthly",
+                  "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                }
+              ],
+              "infrastructure": {
+                "resourceLocation": "eastus",
+                "resourcePrefix": "stacklet"
+              },
+              "securityContexts": [
+                {
+                  "extraRoles": [
+                    "Reader"
+                  ],
+                  "name": "custom-ctx"
+                }
+              ],
+              "tenant": {
+                "id": "11111111-1111-1111-1111-111111111111",
+                "managementGroupIds": [
+                  "mg-1"
+                ],
+                "subscriptionIds": [
+                  "22222222-2222-2222-2222-222222222222"
+                ]
+              }
+            },
+            "key": "test-azure-integration"
+          }
+        }
+      },
+      "response": {
+        "data": {
+          "upsertAzureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "eastus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"eastus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"fa4276b8d8b708dc0a8b7f483a722484\", \"security_contexts\": [{\"extra_roles\": [\"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    }
+  ],
+  "mutation ($input:UpsertAzureIntegrationInput!){upsertAzureIntegration(input: $input){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}:{\"input\":{\"accessConfigBlob\":null,\"customerConfig\":{\"costSources\":[{\"container\":\"exports\",\"path\":\"/monthly\",\"storageAccountId\":\"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}],\"infrastructure\":{\"resourceLocation\":\"westus\",\"resourcePrefix\":\"stacklet\"},\"securityContexts\":[{\"extraRoles\":[\"Reader\",\"Contributor\"],\"name\":\"custom-ctx\"}],\"tenant\":{\"id\":\"11111111-1111-1111-1111-111111111111\",\"managementGroupIds\":[\"mg-1\",\"mg-2\"],\"subscriptionIds\":[\"22222222-2222-2222-2222-222222222222\"]}},\"key\":\"test-azure-integration\"}}": [
+    {
+      "request": {
+        "query": "mutation ($input:UpsertAzureIntegrationInput!){upsertAzureIntegration(input: $input){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "input": {
+            "accessConfigBlob": null,
+            "customerConfig": {
+              "costSources": [
+                {
+                  "container": "exports",
+                  "path": "/monthly",
+                  "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                }
+              ],
+              "infrastructure": {
+                "resourceLocation": "westus",
+                "resourcePrefix": "stacklet"
+              },
+              "securityContexts": [
+                {
+                  "extraRoles": [
+                    "Reader",
+                    "Contributor"
+                  ],
+                  "name": "custom-ctx"
+                }
+              ],
+              "tenant": {
+                "id": "11111111-1111-1111-1111-111111111111",
+                "managementGroupIds": [
+                  "mg-1",
+                  "mg-2"
+                ],
+                "subscriptionIds": [
+                  "22222222-2222-2222-2222-222222222222"
+                ]
+              }
+            },
+            "key": "test-azure-integration"
+          }
+        }
+      },
+      "response": {
+        "data": {
+          "upsertAzureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "westus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Contributor",
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1",
+                    "mg-2"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"westus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"b9cfd9d7a0c695d47dec469e5af2c719\", \"security_contexts\": [{\"extra_roles\": [\"Contributor\", \"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\", \"mg-2\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    }
+  ],
+  "query ($key:String!){azureIntegration(key: $key){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}:{\"key\":\"test-azure-integration\"}": [
+    {
+      "request": {
+        "query": "query ($key:String!){azureIntegration(key: $key){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "key": "test-azure-integration"
+        }
+      },
+      "response": {
+        "data": {
+          "azureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "eastus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"eastus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"fa4276b8d8b708dc0a8b7f483a722484\", \"security_contexts\": [{\"extra_roles\": [\"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "query": "query ($key:String!){azureIntegration(key: $key){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "key": "test-azure-integration"
+        }
+      },
+      "response": {
+        "data": {
+          "azureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "eastus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"eastus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"fa4276b8d8b708dc0a8b7f483a722484\", \"security_contexts\": [{\"extra_roles\": [\"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "query": "query ($key:String!){azureIntegration(key: $key){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "key": "test-azure-integration"
+        }
+      },
+      "response": {
+        "data": {
+          "azureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "eastus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"eastus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"fa4276b8d8b708dc0a8b7f483a722484\", \"security_contexts\": [{\"extra_roles\": [\"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "query": "query ($key:String!){azureIntegration(key: $key){azureIntegration{id,key,customerConfig{infrastructure{resourceLocation,resourcePrefix},tenant{id,managementGroupIds,subscriptionIds},costSources{storageAccountId,container,path},securityContexts{name,extraRoles},terraformModule{repositoryURL,source,version,variablesJSON}},accessConfig{infrastructure{tenantId,subscriptionId,resourceGroup,location,wif{issuerUrl,principals{readOnly,costQuery}},baselineRoles},tenant{id,domain,managementGroups{id,name},subscriptions{id,name}},costSources{storageAccountId,container,path,containerUrl},events{tenantId,issuerUrl,audience,identity{clientId,principalId}},securityContexts{name,extraRoles,principal},roundtripDigest}},problems{__typename,message}}}",
+        "variables": {
+          "key": "test-azure-integration"
+        }
+      },
+      "response": {
+        "data": {
+          "azureIntegration": {
+            "azureIntegration": {
+              "accessConfig": null,
+              "customerConfig": {
+                "costSources": [
+                  {
+                    "container": "exports",
+                    "path": "/monthly",
+                    "storageAccountId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+                  }
+                ],
+                "infrastructure": {
+                  "resourceLocation": "westus",
+                  "resourcePrefix": "stacklet"
+                },
+                "securityContexts": [
+                  {
+                    "extraRoles": [
+                      "Contributor",
+                      "Reader"
+                    ],
+                    "name": "custom-ctx"
+                  }
+                ],
+                "tenant": {
+                  "id": "11111111-1111-1111-1111-111111111111",
+                  "managementGroupIds": [
+                    "mg-1",
+                    "mg-2"
+                  ],
+                  "subscriptionIds": [
+                    "22222222-2222-2222-2222-222222222222"
+                  ]
+                },
+                "terraformModule": {
+                  "repositoryURL": "https://github.com/stacklet/terraform-azure-enclave",
+                  "source": "stacklet/enclave/azure",
+                  "variablesJSON": "{\"cost_sources\": [{\"container\": \"exports\", \"path\": \"/monthly\", \"storage_account_id\": \"/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports\"}], \"infrastructure\": {\"resource_location\": \"westus\", \"resource_prefix\": \"stacklet\"}, \"integration_surface\": {\"aws_relay\": {\"bus_arn\": \"arn:aws:events:eu-north-1:905418385756:event-bus/ack-azure-relay\", \"role_arn\": \"arn:aws:iam::905418385756:role/ack-azure-enclave\"}, \"trust_aws\": {\"account_id\": \"905418385756\", \"assetdb_role_name\": \"ack-collector\", \"cost_query_role_name\": \"ack-cur-read\", \"execution_role_name\": \"ack-stacklet-execution\", \"issuer_url\": \"https://a1f05e92-f4a9-481d-a81f-cbfd0dc888ac.tokens.sts.global.api.aws\", \"platform_role_name\": \"ack-stacklet-platform\", \"role_path\": \"\"}}, \"roundtrip_digest\": \"b9cfd9d7a0c695d47dec469e5af2c719\", \"security_contexts\": [{\"extra_roles\": [\"Contributor\", \"Reader\"], \"name\": \"custom-ctx\"}], \"tenant\": {\"id\": \"11111111-1111-1111-1111-111111111111\", \"management_group_ids\": [\"mg-1\", \"mg-2\"], \"subscription_ids\": [\"22222222-2222-2222-2222-222222222222\"]}}",
+                  "version": "0.1.0"
+                }
+              },
+              "id": "WyJhenVyZS1pbnRlZ3JhdGlvbiIsICJ0ZXN0LWF6dXJlLWludGVncmF0aW9uIl0=",
+              "key": "test-azure-integration"
+            },
+            "problems": []
+          }
+        }
+      }
+    }
+  ]
+}
