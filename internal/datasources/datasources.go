@@ -59,6 +59,7 @@ var DataSources = datasources{
 	},
 	Unreleased: []func() datasource.DataSource{
 		newFactory(&anthropicIntegrationDataSource{}),
+		newFactory(&azureIntegrationDataSource{}),
 		newFactory(&azureIntegrationSurfaceDataSource{}),
 	},
 }
