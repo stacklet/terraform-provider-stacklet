@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -31,22 +32,10 @@ func (d *datadogIntegrationDataSource) Schema(_ context.Context, _ datasource.Sc
 			"The integration applies to the whole deployment, so this takes no arguments. " +
 			"The credentials are never returned by the API, and `configured` reports whether it holds them.\n",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "A fixed identifier for the integration, which is global and has no ID of its own.",
-				Computed:    true,
-			},
-			"enabled": schema.BoolAttribute{
-				Description: "Whether policies may use the `datadog-metrics` filter.",
-				Computed:    true,
-			},
-			"site": schema.StringAttribute{
-				Description: "The Datadog site the credentials belong to, as a bare hostname, e.g. `datadoghq.com`.",
-				Computed:    true,
-			},
-			"configured": schema.BoolAttribute{
-				Description: "Whether the API holds credentials.",
-				Computed:    true,
-			},
+			"id":         schemahelpers.ComputedString("A fixed identifier for the integration, which is global and has no ID of its own."),
+			"enabled":    schemahelpers.ComputedBool("Whether policies may use the `datadog-metrics` filter."),
+			"site":       schemahelpers.ComputedString("The Datadog site the credentials belong to, as a bare hostname, e.g. `datadoghq.com`."),
+			"configured": schemahelpers.ComputedBool("Whether the API holds credentials."),
 			"status": models.StatusInfo{}.DataSourceSchemaAttribute(
 				"What the entry describes: `<region>-secret`, e.g. `us-east-1-secret`, is whether Secrets Manager holds the credentials in that region, which it replicates on its own schedule; `<region>-execution` is whether the region has recorded where to find them, so a policy running there can use them. Every region the configuration is meant to reach has both from the moment that is decided, so the list doesn't grow as propagation lands.",
 			),

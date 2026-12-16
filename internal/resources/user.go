@@ -15,6 +15,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -35,26 +36,14 @@ func (r *userResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 	resp.Schema = schema.Schema{
 		Description: "Manages a non-SSO user.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the user.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the user."),
 			"active": schema.BoolAttribute{
 				Description: "Whether the user is active in the system.",
 				Optional:    true,
 				Computed:    true,
 			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the user.",
-				Optional:    true,
-			},
-			"email": schema.StringAttribute{
-				Description: "The email address of the user.",
-				Required:    true,
-			},
+			"display_name": schemahelpers.OptionalString("The display name of the user."),
+			"email":        schemahelpers.RequiredString("The email address of the user."),
 			"key": schema.Int64Attribute{
 				Description: "The numeric key identifier of the user.",
 				Computed:    true,
@@ -62,10 +51,7 @@ func (r *userResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 					int64planmodifier.UseStateForUnknown(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the user.",
-				Required:    true,
-			},
+			"name": schemahelpers.RequiredString("The name of the user."),
 			"role_assignment_principal": schema.StringAttribute{
 				Description: "An opaque principal identifier for role assignments. Use this value when creating role assignments.",
 				Computed:    true,

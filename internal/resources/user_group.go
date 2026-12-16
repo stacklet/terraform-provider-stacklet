@@ -13,6 +13,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -33,13 +34,7 @@ func (r *userGroupResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 	resp.Schema = schema.Schema{
 		Description: "Manages a user group. User groups are the successor to SSO groups: they can be used as role assignment principals (granting roles to their members) and as role assignment targets (granting roles on the group itself).",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the user group.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the user group."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the user group.",
 				Computed:    true,
@@ -47,14 +42,8 @@ func (r *userGroupResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the user group.",
-				Required:    true,
-			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the user group.",
-				Optional:    true,
-			},
+			"name":         schemahelpers.RequiredString("The name of the user group."),
+			"display_name": schemahelpers.OptionalString("The display name of the user group."),
 			"role_assignment_principal": schema.StringAttribute{
 				Description: "An opaque principal identifier for role assignments. Use this value when granting roles to the members of this group.",
 				Computed:    true,

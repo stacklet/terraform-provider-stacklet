@@ -17,6 +17,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -37,13 +38,7 @@ func (r *samlProviderResource) Schema(_ context.Context, _ resource.SchemaReques
 	resp.Schema = schema.Schema{
 		Description: "Manages a SAML identity provider, used to federate users and their group membership from an external identity provider.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the SAML provider.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the SAML provider."),
 			"name": schema.StringAttribute{
 				Description: "The unique name identifying the provider. It can't be changed after creation, and must satisfy [AWS Cognito's provider naming rules](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateIdentityProvider.html#CognitoUserPools-CreateIdentityProvider-request-ProviderName); an invalid name is rejected when the resource is applied, rather than at plan time.",
 				Required:    true,
@@ -51,10 +46,7 @@ func (r *samlProviderResource) Schema(_ context.Context, _ resource.SchemaReques
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the SAML provider.",
-				Optional:    true,
-			},
+			"display_name": schemahelpers.OptionalString("The display name of the SAML provider."),
 			"metadata_url": schema.StringAttribute{
 				Description: "URL of the SAML metadata endpoint. Preferred: Stacklet follows the URL, so certificate rotations published there are picked up without any change here. Exactly one of `metadata_url` or `metadata_xml` must be set.",
 				Optional:    true,
@@ -62,20 +54,14 @@ func (r *samlProviderResource) Schema(_ context.Context, _ resource.SchemaReques
 					stringvalidator.ExactlyOneOf(path.MatchRoot("metadata_xml")),
 				},
 			},
-			"metadata_xml": schema.StringAttribute{
-				Description: "Inline SAML metadata XML document, for an identity provider with no public metadata endpoint. This is a point-in-time copy, so it must be updated whenever the identity provider's signing certificate changes; prefer `metadata_url` where available. Exactly one of `metadata_url` or `metadata_xml` must be set.",
-				Optional:    true,
-			},
+			"metadata_xml": schemahelpers.OptionalString("Inline SAML metadata XML document, for an identity provider with no public metadata endpoint. This is a point-in-time copy, so it must be updated whenever the identity provider's signing certificate changes; prefer `metadata_url` where available. Exactly one of `metadata_url` or `metadata_xml` must be set."),
 			"enable_signout": schema.BoolAttribute{
 				Description: "Whether the identity provider signout flow is enabled for this provider.",
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(false),
 			},
-			"idp_alias": schema.StringAttribute{
-				Description: "A unique human-facing alias for the provider.",
-				Optional:    true,
-			},
+			"idp_alias": schemahelpers.OptionalString("A unique human-facing alias for the provider."),
 		},
 	}
 }

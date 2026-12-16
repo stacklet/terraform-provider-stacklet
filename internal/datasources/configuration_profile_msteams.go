@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,56 +28,29 @@ func (d *configurationProfileMSTeamsDataSource) Schema(_ context.Context, _ data
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the Microsoft Teams configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
+			"id":      schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile": schemahelpers.ComputedString("The profile name."),
 			"access_config": schema.SingleNestedAttribute{
 				Description: "Access configuration for Microsoft Teams.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"client_id": schema.StringAttribute{
-						Description: "The client ID.",
-						Computed:    true,
-					},
-					"roundtrip_digest": schema.StringAttribute{
-						Description: "The roundtrip digest.",
-						Computed:    true,
-					},
-					"tenant_id": schema.StringAttribute{
-						Description: "The tenant ID.",
-						Computed:    true,
-					},
+					"client_id":        schemahelpers.ComputedString("The client ID."),
+					"roundtrip_digest": schemahelpers.ComputedString("The roundtrip digest."),
+					"tenant_id":        schemahelpers.ComputedString("The tenant ID."),
 					"bot_application": schema.SingleNestedAttribute{
 						Description: "Bot application configuration.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"download_url": schema.StringAttribute{
-								Description: "The bot application download URL.",
-								Computed:    true,
-							},
-							"version": schema.StringAttribute{
-								Description: "The bot application version.",
-								Computed:    true,
-							},
+							"download_url": schemahelpers.ComputedString("The bot application download URL."),
+							"version":      schemahelpers.ComputedString("The bot application version."),
 						},
 					},
 					"published_application": schema.SingleNestedAttribute{
 						Description: "Published application configuration.",
 						Computed:    true,
 						Attributes: map[string]schema.Attribute{
-							"catalog_id": schema.StringAttribute{
-								Description: "The catalog ID.",
-								Computed:    true,
-							},
-							"version": schema.StringAttribute{
-								Description: "The published application version.",
-								Computed:    true,
-							},
+							"catalog_id": schemahelpers.ComputedString("The catalog ID."),
+							"version":    schemahelpers.ComputedString("The published application version."),
 						},
 					},
 				},
@@ -85,14 +59,8 @@ func (d *configurationProfileMSTeamsDataSource) Schema(_ context.Context, _ data
 				Description: "Customer configuration for Microsoft Teams.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"prefix": schema.StringAttribute{
-						Description: "The prefix for resources.",
-						Computed:    true,
-					},
-					"roundtrip_digest": schema.StringAttribute{
-						Description: "The roundtrip digest.",
-						Computed:    true,
-					},
+					"prefix":           schemahelpers.ComputedString("The prefix for resources."),
+					"roundtrip_digest": schemahelpers.ComputedString("The roundtrip digest."),
 					"tags": schema.MapAttribute{
 						Description: "Tags for the configuration as key-value pairs.",
 						ElementType: types.StringType,
@@ -110,14 +78,8 @@ func (d *configurationProfileMSTeamsDataSource) Schema(_ context.Context, _ data
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"id": schema.StringAttribute{
-									Description: "The channel ID.",
-									Computed:    true,
-								},
-								"name": schema.StringAttribute{
-									Description: "The channel name.",
-									Computed:    true,
-								},
+								"id":   schemahelpers.ComputedString("The channel ID."),
+								"name": schemahelpers.ComputedString("The channel name."),
 							},
 						},
 					},
@@ -126,14 +88,8 @@ func (d *configurationProfileMSTeamsDataSource) Schema(_ context.Context, _ data
 						Computed:    true,
 						NestedObject: schema.NestedAttributeObject{
 							Attributes: map[string]schema.Attribute{
-								"id": schema.StringAttribute{
-									Description: "The team ID.",
-									Computed:    true,
-								},
-								"name": schema.StringAttribute{
-									Description: "The team name.",
-									Computed:    true,
-								},
+								"id":   schemahelpers.ComputedString("The team ID."),
+								"name": schemahelpers.ComputedString("The team name."),
 							},
 						},
 					},
@@ -145,18 +101,9 @@ func (d *configurationProfileMSTeamsDataSource) Schema(_ context.Context, _ data
 				Description: "Channel mapping configuration.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"name": schema.StringAttribute{
-							Description: "The mapping name.",
-							Computed:    true,
-						},
-						"team_id": schema.StringAttribute{
-							Description: "The team ID.",
-							Computed:    true,
-						},
-						"channel_id": schema.StringAttribute{
-							Description: "The channel ID.",
-							Computed:    true,
-						},
+						"name":       schemahelpers.ComputedString("The mapping name."),
+						"team_id":    schemahelpers.ComputedString("The team ID."),
+						"channel_id": schemahelpers.ComputedString("The channel ID."),
 					},
 				},
 			},

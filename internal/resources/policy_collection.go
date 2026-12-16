@@ -20,6 +20,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 	"github.com/stacklet/terraform-provider-stacklet/internal/planmodifiers"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemavalidate"
 )
 
@@ -41,13 +42,7 @@ func (r *policyCollectionResource) Schema(_ context.Context, _ resource.SchemaRe
 	resp.Schema = schema.Schema{
 		Description: "Manages a policy collection.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the policy collection.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the policy collection."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the policy collection.",
 				Computed:    true,
@@ -55,14 +50,8 @@ func (r *policyCollectionResource) Schema(_ context.Context, _ resource.SchemaRe
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the policy collection.",
-				Required:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "The description of the policy collection.",
-				Optional:    true,
-			},
+			"name":        schemahelpers.RequiredString("The name of the policy collection."),
+			"description": schemahelpers.OptionalString("The description of the policy collection."),
 			"cloud_provider": schema.StringAttribute{
 				Description: "The cloud provider for the policy collection (aws, azure, gcp, kubernetes, or tencentcloud).",
 				Required:    true,
@@ -101,10 +90,7 @@ func (r *policyCollectionResource) Schema(_ context.Context, _ resource.SchemaRe
 					planmodifiers.RequiresReplaceIfFieldsChanged("repository_uuid"),
 				},
 				Attributes: map[string]schema.Attribute{
-					"repository_uuid": schema.StringAttribute{
-						Description: "The UUID of the repository the collection is linked to.",
-						Required:    true,
-					},
+					"repository_uuid": schemahelpers.RequiredString("The UUID of the repository the collection is linked to."),
 					"namespace": schema.StringAttribute{
 						Description: "The namespace for policies from the repository.",
 						Computed:    true,

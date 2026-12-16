@@ -13,6 +13,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -33,13 +34,7 @@ func (r *policyCollectionMappingResource) Schema(_ context.Context, _ resource.S
 	resp.Schema = schema.Schema{
 		Description: "Manage a policy within a policy collection.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The ID of the policy collection mapping.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The ID of the policy collection mapping."),
 			"collection_uuid": schema.StringAttribute{
 				Description: "The UUID of the policy collection.",
 				Required:    true,

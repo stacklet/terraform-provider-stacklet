@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,46 +27,16 @@ func (d *accountDataSource) Schema(_ context.Context, _ datasource.SchemaRequest
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a cloud account in Stacklet across different cloud providers.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the account.",
-				Computed:    true,
-			},
-			"key": schema.StringAttribute{
-				Description: "The cloud specific identifier for the account (e.g., AWS account ID, GCP project ID, Azure subscription UUID).",
-				Required:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The display name for the account.",
-				Computed:    true,
-			},
-			"short_name": schema.StringAttribute{
-				Description: "The short name for the account.",
-				Computed:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "More detailed information about the account.",
-				Computed:    true,
-			},
-			"cloud_provider": schema.StringAttribute{
-				Description: "The cloud provider for the account (aws, azure, gcp, kubernetes, or tencentcloud).",
-				Required:    true,
-			},
-			"path": schema.StringAttribute{
-				Description: "The path used to group accounts in a hierarchy.",
-				Computed:    true,
-			},
-			"email": schema.StringAttribute{
-				Description: "The email contact address for the account.",
-				Computed:    true,
-			},
-			"security_context": schema.StringAttribute{
-				Description: "The security context for the account.",
-				Computed:    true,
-			},
-			"variables": schema.StringAttribute{
-				Description: "JSON encoded dict of values used for policy templating.",
-				Computed:    true,
-			},
+			"id":               schemahelpers.ComputedString("The GraphQL Node ID of the account."),
+			"key":              schemahelpers.RequiredString("The cloud specific identifier for the account (e.g., AWS account ID, GCP project ID, Azure subscription UUID)."),
+			"name":             schemahelpers.ComputedString("The display name for the account."),
+			"short_name":       schemahelpers.ComputedString("The short name for the account."),
+			"description":      schemahelpers.ComputedString("More detailed information about the account."),
+			"cloud_provider":   schemahelpers.RequiredString("The cloud provider for the account (aws, azure, gcp, kubernetes, or tencentcloud)."),
+			"path":             schemahelpers.ComputedString("The path used to group accounts in a hierarchy."),
+			"email":            schemahelpers.ComputedString("The email contact address for the account."),
+			"security_context": schemahelpers.ComputedString("The security context for the account."),
+			"variables":        schemahelpers.ComputedString("JSON encoded dict of values used for policy templating."),
 		},
 	}
 }

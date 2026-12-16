@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,26 +27,11 @@ func (d *configurationProfileSymphonyDataSource) Schema(_ context.Context, _ dat
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the Symphony configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
-			"agent_domain": schema.StringAttribute{
-				Description: "The Symphony agent domain.",
-				Computed:    true,
-			},
-			"service_account": schema.StringAttribute{
-				Description: "The Symphony service account.",
-				Computed:    true,
-			},
-			"private_key": schema.StringAttribute{
-				Description: "The encrypted value for the account private key.",
-				Computed:    true,
-			},
+			"id":              schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile":         schemahelpers.ComputedString("The profile name."),
+			"agent_domain":    schemahelpers.ComputedString("The Symphony agent domain."),
+			"service_account": schemahelpers.ComputedString("The Symphony service account."),
+			"private_key":     schemahelpers.ComputedString("The encrypted value for the account private key."),
 		},
 	}
 }

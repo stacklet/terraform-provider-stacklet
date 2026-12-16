@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -29,18 +30,9 @@ func (d *iacPolicySourceDataSource) Schema(ctx context.Context, req datasource.S
 	resp.Schema = schema.Schema{
 		Description: "Fetch a Stacklet IaC policy source, a repository containing IaC policies.",
 		Attributes: map[string]schema.Attribute{
-			"name": schema.StringAttribute{
-				Description: "The name of the policy source.",
-				Required:    true,
-			},
-			"url": schema.StringAttribute{
-				Description: "The URL of the remote repository.",
-				Computed:    true,
-			},
-			"branch": schema.StringAttribute{
-				Description: "The branch scanned for policies. If null, the default branch is used.",
-				Computed:    true,
-			},
+			"name":   schemahelpers.RequiredString("The name of the policy source."),
+			"url":    schemahelpers.ComputedString("The URL of the remote repository."),
+			"branch": schemahelpers.ComputedString("The branch scanned for policies. If null, the default branch is used."),
 			"paths": schema.SetAttribute{
 				Description: "The directories scanned for policies. If null, the whole repository is scanned.",
 				Computed:    true,
@@ -51,36 +43,21 @@ func (d *iacPolicySourceDataSource) Schema(ctx context.Context, req datasource.S
 				Computed:    true,
 				ElementType: types.StringType,
 			},
-			"auto_scan": schema.BoolAttribute{
-				Description: "Whether the repository is periodically scanned for policy changes.",
-				Computed:    true,
-			},
-			"webhook_url": schema.StringAttribute{
-				Description: "The URL of the webhook which triggers repository scans.",
-				Computed:    true,
-			},
+			"auto_scan":   schemahelpers.ComputedBool("Whether the repository is periodically scanned for policy changes."),
+			"webhook_url": schemahelpers.ComputedString("The URL of the webhook which triggers repository scans."),
 			"token_auth": schema.SingleNestedAttribute{
 				Description: "Authentication to the remote repository with a user and password or token, if configured.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"user": schema.StringAttribute{
-						Description: "The user with access to the remote repository.",
-						Computed:    true,
-					},
+					"user": schemahelpers.ComputedString("The user with access to the remote repository."),
 				},
 			},
 			"ssh_auth": schema.SingleNestedAttribute{
 				Description: "Authentication to the remote repository with an SSH key, if configured.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"user": schema.StringAttribute{
-						Description: "The user with access to the remote repository.",
-						Computed:    true,
-					},
-					"has_passphrase": schema.BoolAttribute{
-						Description: "Whether the SSH private key has a passphrase.",
-						Computed:    true,
-					},
+					"user":           schemahelpers.ComputedString("The user with access to the remote repository."),
+					"has_passphrase": schemahelpers.ComputedBool("Whether the SSH private key has a passphrase."),
 				},
 			},
 		},

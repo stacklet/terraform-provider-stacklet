@@ -22,6 +22,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemadefault"
 )
 
@@ -43,13 +44,7 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 	resp.Schema = schema.Schema{
 		Description: "Manage a notification report group.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the report group.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the report group."),
 			"name": schema.StringAttribute{
 				Description: "The name for the report group.",
 				Required:    true,
@@ -68,14 +63,8 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 				Required:    true,
 				ElementType: types.StringType,
 			},
-			"source": schema.StringAttribute{
-				Description: "Type of the source for the report group.",
-				Computed:    true,
-			},
-			"schedule": schema.StringAttribute{
-				Description: "Notification schedule.",
-				Required:    true,
-			},
+			"source":   schemahelpers.ComputedString("Type of the source for the report group."),
+			"schedule": schemahelpers.RequiredString("Notification schedule."),
 			"group_by": schema.ListAttribute{
 				Description: "Fields on which matching resources are grouped.",
 				ElementType: types.StringType,
@@ -114,10 +103,7 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 							Computed:    true,
 							Default:     stringdefault.StaticString(""),
 						},
-						"from": schema.StringAttribute{
-							Description: "Email from address.",
-							Optional:    true,
-						},
+						"from": schemahelpers.OptionalString("Email from address."),
 						"priority": schema.StringAttribute{
 							Description: "Email priority.",
 							Optional:    true,
@@ -144,28 +130,16 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
 								},
 							},
 						},
-						"subject": schema.StringAttribute{
-							Description: "Email subject.",
-							Required:    true,
-						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the email.",
-							Required:    true,
-						},
+						"subject":  schemahelpers.RequiredString("Email subject."),
+						"template": schemahelpers.RequiredString("Name of the template for the email."),
 					},
 				},
 			},
@@ -199,24 +173,15 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Required:    true,
-						},
+						"template": schemahelpers.RequiredString("Name of the template for the notification."),
 					},
 				},
 			},
@@ -250,24 +215,15 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Required:    true,
-						},
+						"template": schemahelpers.RequiredString("Name of the template for the notification."),
 					},
 				},
 			},
@@ -300,14 +256,8 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
@@ -321,14 +271,8 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 								stringvalidator.OneOf("1", "2", "3"),
 							},
 						},
-						"short_description": schema.StringAttribute{
-							Description: "Ticket description.",
-							Required:    true,
-						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Required:    true,
-						},
+						"short_description": schemahelpers.RequiredString("Ticket description."),
+						"template":          schemahelpers.RequiredString("Name of the template for the notification."),
 						"urgency": schema.StringAttribute{
 							Description: "Ticket urgency.",
 							Required:    true,
@@ -368,36 +312,18 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Required:    true,
-						},
-						"description": schema.StringAttribute{
-							Description: "Ticket description.",
-							Required:    true,
-						},
-						"project": schema.StringAttribute{
-							Description: "Jira project key.",
-							Required:    true,
-						},
-						"summary": schema.StringAttribute{
-							Description: "Ticket summary.",
-							Required:    true,
-						},
+						"template":    schemahelpers.RequiredString("Name of the template for the notification."),
+						"description": schemahelpers.RequiredString("Ticket description."),
+						"project":     schemahelpers.RequiredString("Jira project key."),
+						"summary":     schemahelpers.RequiredString("Ticket summary."),
 					},
 				},
 			},
@@ -431,24 +357,15 @@ func (r *reportGroupResource) Schema(_ context.Context, _ resource.SchemaRequest
 										Description: "Whether to notify the resource owner.",
 										Optional:    true,
 									},
-									"tag": schema.StringAttribute{
-										Description: "Tag to match the resource owner from.",
-										Optional:    true,
-									},
-									"value": schema.StringAttribute{
-										Description: "Explicit value for a notification recipient.",
-										Optional:    true,
-									},
+									"tag":   schemahelpers.OptionalString("Tag to match the resource owner from."),
+									"value": schemahelpers.OptionalString("Explicit value for a notification recipient."),
 								},
 								Validators: []validator.Object{
 									validRecipient{},
 								},
 							},
 						},
-						"template": schema.StringAttribute{
-							Description: "Name of the template for the notification.",
-							Required:    true,
-						},
+						"template": schemahelpers.RequiredString("Name of the template for the notification."),
 					},
 				},
 			},

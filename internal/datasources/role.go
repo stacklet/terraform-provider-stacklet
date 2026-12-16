@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,23 +28,14 @@ func (d *roleDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a role by name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the role.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the role.",
-				Required:    true,
-			},
+			"id":   schemahelpers.ComputedString("The GraphQL Node ID of the role."),
+			"name": schemahelpers.RequiredString("The name of the role."),
 			"permissions": schema.ListAttribute{
 				ElementType: types.StringType,
 				Description: "The list of permissions granted by this role.",
 				Computed:    true,
 			},
-			"system": schema.BoolAttribute{
-				Description: "Whether this is a system role",
-				Computed:    true,
-			},
+			"system": schemahelpers.ComputedBool("Whether this is a system role"),
 		},
 	}
 }

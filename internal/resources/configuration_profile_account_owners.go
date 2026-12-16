@@ -19,6 +19,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemadefault"
 )
 
@@ -43,13 +44,7 @@ func (r *configurationProfileAccountOwnersResource) Schema(_ context.Context, _ 
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -71,10 +66,7 @@ The profile is global, adding multiple resources of this kind will cause them to
 				),
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
-						"account": schema.StringAttribute{
-							Description: "The account identifier.",
-							Required:    true,
-						},
+						"account": schemahelpers.RequiredString("The account identifier."),
 						"owners": schema.ListAttribute{
 							Description: "List of owner addresses for this account.",
 							Required:    true,
@@ -86,14 +78,8 @@ The profile is global, adding multiple resources of this kind will cause them to
 					},
 				},
 			},
-			"org_domain": schema.StringAttribute{
-				Description: "The organization domain to append to users for matching.",
-				Optional:    true,
-			},
-			"org_domain_tag": schema.StringAttribute{
-				Description: "The name of the tag to look up the organization domain.",
-				Optional:    true,
-			},
+			"org_domain":     schemahelpers.OptionalString("The organization domain to append to users for matching."),
+			"org_domain_tag": schemahelpers.OptionalString("The name of the tag to look up the organization domain."),
 			"tags": schema.ListAttribute{
 				Description: "List of tag names to look up the resource owner.",
 				ElementType: types.StringType,

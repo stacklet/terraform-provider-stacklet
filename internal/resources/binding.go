@@ -19,6 +19,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/schemavalidate"
 )
 
@@ -40,13 +41,7 @@ func (r *bindingResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 	resp.Schema = schema.Schema{
 		Description: "Manages a binding between an account group and a policy collection.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the binding.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the binding."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the binding.",
 				Computed:    true,
@@ -54,24 +49,15 @@ func (r *bindingResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the binding.",
-				Required:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "A description of the binding.",
-				Optional:    true,
-			},
+			"name":        schemahelpers.RequiredString("The name of the binding."),
+			"description": schemahelpers.OptionalString("A description of the binding."),
 			"auto_deploy": schema.BoolAttribute{
 				Description: "Whether the binding should automatically deploy when the policy collection changes.",
 				Optional:    true,
 				Computed:    true,
 				Default:     booldefault.StaticBool(true),
 			},
-			"schedule": schema.StringAttribute{
-				Description: "The schedule for the binding (e.g., 'rate(1 hour)', 'rate(2 hours)', or cron expression).",
-				Optional:    true,
-			},
+			"schedule": schemahelpers.OptionalString("The schedule for the binding (e.g., 'rate(1 hour)', 'rate(2 hours)', or cron expression)."),
 			"account_group_uuid": schema.StringAttribute{
 				Description: "The UUID of the account group this binding applies to.",
 				Required:    true,
@@ -118,10 +104,7 @@ func (r *bindingResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					bindingResourceLimitsValidator{},
 				},
 			},
-			"security_context": schema.StringAttribute{
-				Description: "The binding execution security context.",
-				Computed:    true,
-			},
+			"security_context": schemahelpers.ComputedString("The binding execution security context."),
 			"security_context_wo": schema.StringAttribute{
 				Description: "The input value for the security context for the execution configuration.",
 				Optional:    true,
@@ -138,20 +121,14 @@ func (r *bindingResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					stringvalidator.AlsoRequires(path.MatchRoot("security_context_wo")),
 				},
 			},
-			"variables": schema.StringAttribute{
-				Description: "JSON-encoded dictionary of values used for policy templating.",
-				Optional:    true,
-			},
+			"variables": schemahelpers.OptionalString("JSON-encoded dictionary of values used for policy templating."),
 		},
 		Blocks: map[string]schema.Block{
 			"policy_resource_limit": schema.ListNestedBlock{
 				Description: "Per-policy overrides for resource limits for binding execution. Map keys are policy unqualified names.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"policy_name": schema.StringAttribute{
-							Description: "Unqualified name of the policy for the limit override.",
-							Required:    true,
-						},
+						"policy_name": schemahelpers.RequiredString("Unqualified name of the policy for the limit override."),
 						"max_count": schema.Int32Attribute{
 							Description: "Max count of affected resources.",
 							Optional:    true,

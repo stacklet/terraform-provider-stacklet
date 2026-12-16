@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,14 +28,8 @@ func (d *iacProjectDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about an IaC project by name.",
 		Attributes: map[string]schema.Attribute{
-			"name": schema.StringAttribute{
-				Description: "The name of the project.",
-				Required:    true,
-			},
-			"client_id": schema.StringAttribute{
-				Description: "The client ID of the project credentials, if any.",
-				Computed:    true,
-			},
+			"name":      schemahelpers.RequiredString("The name of the project."),
+			"client_id": schemahelpers.ComputedString("The client ID of the project credentials, if any."),
 			"collections": schema.SetAttribute{
 				ElementType: types.StringType,
 				Description: "The names of the policy collections used by the project.",

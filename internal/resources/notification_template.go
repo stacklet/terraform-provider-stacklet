@@ -14,6 +14,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 	"github.com/stacklet/terraform-provider-stacklet/internal/planmodifiers"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -34,13 +35,7 @@ func (r *notificationTemplateResource) Schema(_ context.Context, _ resource.Sche
 	resp.Schema = schema.Schema{
 		Description: "Manage a notification template.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the notification template.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the notification template."),
 			"name": schema.StringAttribute{
 				Description: "The name of the template.",
 				Required:    true,
@@ -48,14 +43,8 @@ func (r *notificationTemplateResource) Schema(_ context.Context, _ resource.Sche
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"description": schema.StringAttribute{
-				Description: "The description of the template.",
-				Optional:    true,
-			},
-			"transport": schema.StringAttribute{
-				Description: "The notification transport the template is for.",
-				Optional:    true,
-			},
+			"description": schemahelpers.OptionalString("The description of the template."),
+			"transport":   schemahelpers.OptionalString("The notification transport the template is for."),
 			"content": schema.StringAttribute{
 				Description: "The template content.",
 				Required:    true,

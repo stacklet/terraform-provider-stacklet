@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,38 +28,23 @@ func (d *configurationProfileSlackDataSource) Schema(_ context.Context, _ dataso
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the Slack configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
+			"id": schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
 
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
+			"profile": schemahelpers.ComputedString("The profile name."),
 			"user_fields": schema.ListAttribute{
 				Description: "Fields to use for identifying users for notification delivery.",
 				ElementType: types.StringType,
 				Computed:    true,
 			},
-			"token": schema.StringAttribute{
-				Description: "The encrypted value for the token.",
-				Computed:    true,
-			},
+			"token": schemahelpers.ComputedString("The encrypted value for the token."),
 		},
 		Blocks: map[string]schema.Block{
 			"webhook": schema.ListNestedBlock{
 				Description: "Webhook configuration.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"name": schema.StringAttribute{
-							Description: "The webook name.",
-							Computed:    true,
-						},
-						"url": schema.StringAttribute{
-							Description: "The encrypted webhook URL.",
-							Computed:    true,
-						},
+						"name": schemahelpers.ComputedString("The webook name."),
+						"url":  schemahelpers.ComputedString("The encrypted webhook URL."),
 					},
 				},
 			},

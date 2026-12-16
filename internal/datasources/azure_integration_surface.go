@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -30,48 +31,21 @@ func (d *azureIntegrationSurfaceDataSource) Schema(_ context.Context, _ datasour
 				Description: "AWS trust configuration for Azure integration.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"account_id": schema.StringAttribute{
-						Description: "The Stacklet deployment AWS account ID that Azure should integrate with.",
-						Computed:    true,
-					},
-					"assetdb_role_name": schema.StringAttribute{
-						Description: "The name of the IAM role used for AssetDB access.",
-						Computed:    true,
-					},
-					"cost_query_role_name": schema.StringAttribute{
-						Description: "The name of the IAM role used for cost queries access.",
-						Computed:    true,
-					},
-					"execution_role_name": schema.StringAttribute{
-						Description: "The name of the IAM role used for execution.",
-						Computed:    true,
-					},
-					"issuer_url": schema.StringAttribute{
-						Description: "The issuer URL of the AWS identity tokens that Azure federated credentials must trust.",
-						Computed:    true,
-					},
-					"platform_role_name": schema.StringAttribute{
-						Description: "The name of the IAM role used for platform access.",
-						Computed:    true,
-					},
-					"role_path": schema.StringAttribute{
-						Description: "The IAM path shared by the Stacklet roles, empty if they have none.",
-						Computed:    true,
-					},
+					"account_id":           schemahelpers.ComputedString("The Stacklet deployment AWS account ID that Azure should integrate with."),
+					"assetdb_role_name":    schemahelpers.ComputedString("The name of the IAM role used for AssetDB access."),
+					"cost_query_role_name": schemahelpers.ComputedString("The name of the IAM role used for cost queries access."),
+					"execution_role_name":  schemahelpers.ComputedString("The name of the IAM role used for execution."),
+					"issuer_url":           schemahelpers.ComputedString("The issuer URL of the AWS identity tokens that Azure federated credentials must trust."),
+					"platform_role_name":   schemahelpers.ComputedString("The name of the IAM role used for platform access."),
+					"role_path":            schemahelpers.ComputedString("The IAM path shared by the Stacklet roles, empty if they have none."),
 				},
 			},
 			"aws_relay": schema.SingleNestedAttribute{
 				Description: "AWS relay configuration for Azure integration.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"bus_arn": schema.StringAttribute{
-						Description: "The ARN of the AWS EventBridge bus to relay events to.",
-						Computed:    true,
-					},
-					"role_arn": schema.StringAttribute{
-						Description: "The ARN of the AWS IAM role used for the relay.",
-						Computed:    true,
-					},
+					"bus_arn":  schemahelpers.ComputedString("The ARN of the AWS EventBridge bus to relay events to."),
+					"role_arn": schemahelpers.ComputedString("The ARN of the AWS IAM role used for the relay."),
 				},
 			},
 		},

@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -28,10 +29,7 @@ func (d *repositoryDataSource) Schema(ctx context.Context, req datasource.Schema
 	resp.Schema = schema.Schema{
 		Description: "Fetch a Stacklet repository.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL ID of the repository.",
-				Computed:    true,
-			},
+			"id": schemahelpers.ComputedString("The GraphQL ID of the repository."),
 			"uuid": schema.StringAttribute{
 				Description: "The UUID of the repository.",
 				Optional:    true,
@@ -42,46 +40,16 @@ func (d *repositoryDataSource) Schema(ctx context.Context, req datasource.Schema
 				Optional:    true,
 				Computed:    true,
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the repository.",
-				Computed:    true,
-			},
-			"webhook_url": schema.StringAttribute{
-				Description: "The URL of the webhook which triggers repository scans.",
-				Computed:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "A description of the repository.",
-				Computed:    true,
-			},
-			"auth_user": schema.StringAttribute{
-				Description: "The user used to access the repository.",
-				Computed:    true,
-			},
-			"has_auth_token": schema.BoolAttribute{
-				Description: "Whether the repository has an auth token configured.",
-				Computed:    true,
-			},
-			"ssh_public_key": schema.StringAttribute{
-				Description: "If has_ssh_private_key, identifies that SSH private key.",
-				Computed:    true,
-			},
-			"has_ssh_private_key": schema.BoolAttribute{
-				Description: "Whether the repository has an SSH private key configured.",
-				Computed:    true,
-			},
-			"has_ssh_passphrase": schema.BoolAttribute{
-				Description: "Whether the repository has an SSH passphrase configured.",
-				Computed:    true,
-			},
-			"system": schema.BoolAttribute{
-				Description: "Whether this is a system repository (not user editable).",
-				Computed:    true,
-			},
-			"role_assignment_target": schema.StringAttribute{
-				Description: "An opaque identifier for role assignments. Use this value when assigning roles to this resource.",
-				Computed:    true,
-			},
+			"name":                   schemahelpers.ComputedString("The name of the repository."),
+			"webhook_url":            schemahelpers.ComputedString("The URL of the webhook which triggers repository scans."),
+			"description":            schemahelpers.ComputedString("A description of the repository."),
+			"auth_user":              schemahelpers.ComputedString("The user used to access the repository."),
+			"has_auth_token":         schemahelpers.ComputedBool("Whether the repository has an auth token configured."),
+			"ssh_public_key":         schemahelpers.ComputedString("If has_ssh_private_key, identifies that SSH private key."),
+			"has_ssh_private_key":    schemahelpers.ComputedBool("Whether the repository has an SSH private key configured."),
+			"has_ssh_passphrase":     schemahelpers.ComputedBool("Whether the repository has an SSH passphrase configured."),
+			"system":                 schemahelpers.ComputedBool("Whether this is a system repository (not user editable)."),
+			"role_assignment_target": schemahelpers.ComputedString("An opaque identifier for role assignments. Use this value when assigning roles to this resource."),
 		},
 	}
 }

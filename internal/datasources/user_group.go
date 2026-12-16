@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,30 +27,12 @@ func (d *userGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a user group by name. This data source provides the role_assignment_principal and role_assignment_target attributes needed for role assignments.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the user group.",
-				Computed:    true,
-			},
-			"uuid": schema.StringAttribute{
-				Description: "The UUID of the user group.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the user group.",
-				Required:    true,
-			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the user group.",
-				Computed:    true,
-			},
-			"role_assignment_principal": schema.StringAttribute{
-				Description: "An opaque principal identifier for role assignments. Use this value when granting roles to the members of this group.",
-				Computed:    true,
-			},
-			"role_assignment_target": schema.StringAttribute{
-				Description: "An opaque target identifier for role assignments. Use this value when granting roles on this group.",
-				Computed:    true,
-			},
+			"id":                        schemahelpers.ComputedString("The GraphQL Node ID of the user group."),
+			"uuid":                      schemahelpers.ComputedString("The UUID of the user group."),
+			"name":                      schemahelpers.RequiredString("The name of the user group."),
+			"display_name":              schemahelpers.ComputedString("The display name of the user group."),
+			"role_assignment_principal": schemahelpers.ComputedString("An opaque principal identifier for role assignments. Use this value when granting roles to the members of this group."),
+			"role_assignment_target":    schemahelpers.ComputedString("An opaque target identifier for role assignments. Use this value when granting roles on this group."),
 		},
 	}
 }

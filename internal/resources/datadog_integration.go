@@ -12,15 +12,14 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -50,13 +49,7 @@ func (r *datadogIntegrationResource) Schema(_ context.Context, _ resource.Schema
 			"after an import therefore sends whatever `api_key_wo` and `app_key_wo` hold, replacing the stored " +
 			"credentials.\n",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "A fixed identifier for the integration, which is global and has no ID of its own.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("A fixed identifier for the integration, which is global and has no ID of its own."),
 			"enabled": schema.BoolAttribute{
 				Description: "Whether policies may use the `datadog-metrics` filter. Defaults to `true`. Enabling requires credentials to be stored, or supplied in the same apply. Disabling keeps them, so the integration can be switched back on without re-entering them.",
 				Optional:    true,
@@ -69,10 +62,7 @@ func (r *datadogIntegrationResource) Schema(_ context.Context, _ resource.Schema
 				Computed:    true,
 				Default:     stringdefault.StaticString("datadoghq.com"),
 			},
-			"configured": schema.BoolAttribute{
-				Description: "Whether the API holds credentials. This is how to tell, since they are never returned. One flag rather than one per key, because the two are always stored together.",
-				Computed:    true,
-			},
+			"configured": schemahelpers.ComputedBool("Whether the API holds credentials. This is how to tell, since they are never returned. One flag rather than one per key, because the two are always stored together."),
 			"status": models.StatusInfo{}.ResourceSchemaAttribute(
 				"What the entry describes: `<region>-secret`, e.g. `us-east-1-secret`, is whether Secrets Manager holds the credentials in that region, which it replicates on its own schedule; `<region>-execution` is whether the region has recorded where to find them, so a policy running there can use them. Every region the configuration is meant to reach has both from the moment that is decided, so the list doesn't grow as propagation lands.",
 			),

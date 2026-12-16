@@ -14,6 +14,7 @@ import (
 	"github.com/stacklet/terraform-provider-stacklet/internal/api/platform"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
+	"github.com/stacklet/terraform-provider-stacklet/internal/resources/schemahelpers"
 )
 
 var (
@@ -37,13 +38,7 @@ func (r *configurationProfileServiceNowResource) Schema(_ context.Context, _ res
 The profile is global, adding multiple resources of this kind will cause them to override each other.
 `,
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
-			},
+			"id": schemahelpers.ID("The GraphQL Node ID of the configuration profile."),
 			"profile": schema.StringAttribute{
 				Description: "The profile name.",
 				Computed:    true,
@@ -51,36 +46,18 @@ The profile is global, adding multiple resources of this kind will cause them to
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
-			"endpoint": schema.StringAttribute{
-				Description: "The ServiceNow instance endpoint.",
-				Required:    true,
-			},
-			"username": schema.StringAttribute{
-				Description: "The ServiceNow instance authentication username.",
-				Required:    true,
-			},
-			"password": schema.StringAttribute{
-				Description: "The encrypted value for the ServiceNow instance authentication password, returned by the API.",
-				Computed:    true,
-			},
+			"endpoint": schemahelpers.RequiredString("The ServiceNow instance endpoint."),
+			"username": schemahelpers.RequiredString("The ServiceNow instance authentication username."),
+			"password": schemahelpers.ComputedString("The encrypted value for the ServiceNow instance authentication password, returned by the API."),
 			"password_wo": schema.StringAttribute{
 				Description: "The input value for the ServiceNow instance authentication password.",
 				Required:    true,
 				Sensitive:   true,
 				WriteOnly:   true,
 			},
-			"password_wo_version": schema.StringAttribute{
-				Description: "The version for the authentication password. Must be changed to update password_wo.",
-				Required:    true,
-			},
-			"issue_type": schema.StringAttribute{
-				Description: "The type of issue to use for tickets.",
-				Required:    true,
-			},
-			"closed_state": schema.StringAttribute{
-				Description: "The state for closed tickets.",
-				Required:    true,
-			},
+			"password_wo_version": schemahelpers.RequiredString("The version for the authentication password. Must be changed to update password_wo."),
+			"issue_type":          schemahelpers.RequiredString("The type of issue to use for tickets."),
+			"closed_state":        schemahelpers.RequiredString("The state for closed tickets."),
 		},
 	}
 }

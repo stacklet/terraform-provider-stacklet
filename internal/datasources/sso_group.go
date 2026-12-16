@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,22 +27,10 @@ func (d *ssoGroupDataSource) Schema(_ context.Context, _ datasource.SchemaReques
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about an SSO group by name. This data source provides the role_assignment_principal attribute needed for role assignments.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the SSO group.",
-				Computed:    true,
-			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the SSO group.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the SSO group.",
-				Required:    true,
-			},
-			"role_assignment_principal": schema.StringAttribute{
-				Description: "An opaque principal identifier for role assignments. Use this value when creating role assignments.",
-				Computed:    true,
-			},
+			"id":                        schemahelpers.ComputedString("The GraphQL Node ID of the SSO group."),
+			"display_name":              schemahelpers.ComputedString("The display name of the SSO group."),
+			"name":                      schemahelpers.RequiredString("The name of the SSO group."),
+			"role_assignment_principal": schemahelpers.ComputedString("An opaque principal identifier for role assignments. Use this value when creating role assignments."),
 		},
 	}
 }

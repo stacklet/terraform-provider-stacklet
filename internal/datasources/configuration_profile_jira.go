@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,48 +27,21 @@ func (d *configurationProfileJiraDataSource) Schema(_ context.Context, _ datasou
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the Jira configuration profile.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the configuration profile.",
-				Computed:    true,
-			},
-			"profile": schema.StringAttribute{
-				Description: "The profile name.",
-				Computed:    true,
-			},
-			"url": schema.StringAttribute{
-				Description: "The Jira instance URL.",
-				Computed:    true,
-			},
-			"user": schema.StringAttribute{
-				Description: "The Jira instance authentication username.",
-				Computed:    true,
-			},
-			"api_key": schema.StringAttribute{
-				Description: "The encrypted value for the API key.",
-				Computed:    true,
-			},
+			"id":      schemahelpers.ComputedString("The GraphQL Node ID of the configuration profile."),
+			"profile": schemahelpers.ComputedString("The profile name."),
+			"url":     schemahelpers.ComputedString("The Jira instance URL."),
+			"user":    schemahelpers.ComputedString("The Jira instance authentication username."),
+			"api_key": schemahelpers.ComputedString("The encrypted value for the API key."),
 		},
 		Blocks: map[string]schema.Block{
 			"project": schema.ListNestedBlock{
 				Description: "Jira project configuration.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
-						"closed_status": schema.StringAttribute{
-							Description: "The state for closed tickets.",
-							Computed:    true,
-						},
-						"issue_type": schema.StringAttribute{
-							Description: "The type of issue to use for tickets.",
-							Computed:    true,
-						},
-						"name": schema.StringAttribute{
-							Description: "The name of the project.",
-							Computed:    true,
-						},
-						"project": schema.StringAttribute{
-							Description: "The ID of the project.",
-							Computed:    true,
-						},
+						"closed_status": schemahelpers.ComputedString("The state for closed tickets."),
+						"issue_type":    schemahelpers.ComputedString("The type of issue to use for tickets."),
+						"name":          schemahelpers.ComputedString("The name of the project."),
+						"project":       schemahelpers.ComputedString("The ID of the project."),
 					},
 				},
 			},

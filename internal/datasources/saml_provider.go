@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,34 +27,13 @@ func (d *samlProviderDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a SAML identity provider by name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the SAML provider.",
-				Computed:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The unique name identifying the provider.",
-				Required:    true,
-			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the SAML provider.",
-				Computed:    true,
-			},
-			"metadata_url": schema.StringAttribute{
-				Description: "URL of the SAML metadata endpoint, if the provider is configured with one.",
-				Computed:    true,
-			},
-			"metadata_xml": schema.StringAttribute{
-				Description: "Inline SAML metadata XML document, if the provider is configured with one.",
-				Computed:    true,
-			},
-			"enable_signout": schema.BoolAttribute{
-				Description: "Whether the identity provider signout flow is enabled for this provider.",
-				Computed:    true,
-			},
-			"idp_alias": schema.StringAttribute{
-				Description: "A unique human-facing alias for the provider.",
-				Computed:    true,
-			},
+			"id":             schemahelpers.ComputedString("The GraphQL Node ID of the SAML provider."),
+			"name":           schemahelpers.RequiredString("The unique name identifying the provider."),
+			"display_name":   schemahelpers.ComputedString("The display name of the SAML provider."),
+			"metadata_url":   schemahelpers.ComputedString("URL of the SAML metadata endpoint, if the provider is configured with one."),
+			"metadata_xml":   schemahelpers.ComputedString("Inline SAML metadata XML document, if the provider is configured with one."),
+			"enable_signout": schemahelpers.ComputedBool("Whether the identity provider signout flow is enabled for this provider."),
+			"idp_alias":      schemahelpers.ComputedString("A unique human-facing alias for the provider."),
 		},
 	}
 }

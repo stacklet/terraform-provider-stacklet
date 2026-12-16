@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,70 +27,26 @@ func (d *policyCollectionDataSource) Schema(_ context.Context, _ datasource.Sche
 	resp.Schema = schema.Schema{
 		Description: "Retrieve a policy collection by UUID or name.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the policy collection.",
-				Computed:    true,
-			},
-			"uuid": schema.StringAttribute{
-				Description: "The UUID of the policy collection.",
-				Optional:    true,
-			},
-			"name": schema.StringAttribute{
-				Description: "The name of the policy collection.",
-				Optional:    true,
-			},
-			"description": schema.StringAttribute{
-				Description: "The description of the policy collection.",
-				Computed:    true,
-			},
-			"cloud_provider": schema.StringAttribute{
-				Description: "The cloud provider for the policy collection.",
-				Computed:    true,
-			},
-			"auto_update": schema.BoolAttribute{
-				Description: "Whether the policy collection automatically updates policy versions.",
-				Computed:    true,
-			},
-			"system": schema.BoolAttribute{
-				Description: "Whether this is a system policy collection.",
-				Computed:    true,
-			},
-			"dynamic": schema.BoolAttribute{
-				Description: "Whether this is a dynamic policy collection.",
-				Computed:    true,
-			},
+			"id":             schemahelpers.ComputedString("The GraphQL Node ID of the policy collection."),
+			"uuid":           schemahelpers.OptionalString("The UUID of the policy collection."),
+			"name":           schemahelpers.OptionalString("The name of the policy collection."),
+			"description":    schemahelpers.ComputedString("The description of the policy collection."),
+			"cloud_provider": schemahelpers.ComputedString("The cloud provider for the policy collection."),
+			"auto_update":    schemahelpers.ComputedBool("Whether the policy collection automatically updates policy versions."),
+			"system":         schemahelpers.ComputedBool("Whether this is a system policy collection."),
+			"dynamic":        schemahelpers.ComputedBool("Whether this is a dynamic policy collection."),
 			"dynamic_config": schema.SingleNestedAttribute{
 				Description: "Configuration for dynamic behavior.",
 				Computed:    true,
 				Attributes: map[string]schema.Attribute{
-					"repository_uuid": schema.StringAttribute{
-						Description: "The UUID of the repository the collection is linked to.",
-						Computed:    true,
-					},
-					"namespace": schema.StringAttribute{
-						Description: "The namespace for policies from the repository.",
-						Computed:    true,
-					},
-					"branch_name": schema.StringAttribute{
-						Description: "The repository branch from which policies are imported.",
-						Computed:    true,
-					},
-					"policy_directories": schema.ListAttribute{
-						Description: "Optional list of subdirectory to limit the scan to.",
-						Computed:    true,
-						ElementType: types.StringType,
-					},
-					"policy_file_suffixes": schema.ListAttribute{
-						Description: "Optional list of suffixes for policy files to limit the scan to.",
-						Computed:    true,
-						ElementType: types.StringType,
-					},
+					"repository_uuid":      schemahelpers.ComputedString("The UUID of the repository the collection is linked to."),
+					"namespace":            schemahelpers.ComputedString("The namespace for policies from the repository."),
+					"branch_name":          schemahelpers.ComputedString("The repository branch from which policies are imported."),
+					"policy_directories":   schemahelpers.ComputedStrings("Optional list of subdirectory to limit the scan to."),
+					"policy_file_suffixes": schemahelpers.ComputedStrings("Optional list of suffixes for policy files to limit the scan to."),
 				},
 			},
-			"role_assignment_target": schema.StringAttribute{
-				Description: "An opaque identifier for role assignments. Use this value when assigning roles to this resource.",
-				Computed:    true,
-			},
+			"role_assignment_target": schemahelpers.ComputedString("An opaque identifier for role assignments. Use this value when assigning roles to this resource."),
 		},
 	}
 }

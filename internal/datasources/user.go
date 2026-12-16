@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -26,42 +27,18 @@ func (d *userDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about a user by username. This data source provides the role_assignment_principal attribute needed for role assignments.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID of the user.",
-				Computed:    true,
-			},
-			"active": schema.BoolAttribute{
-				Description: "Whether the user is active in the system.",
-				Computed:    true,
-			},
-			"display_name": schema.StringAttribute{
-				Description: "The display name of the user.",
-				Computed:    true,
-			},
-			"email": schema.StringAttribute{
-				Description: "The email address of the user.",
-				Computed:    true,
-			},
+			"id":           schemahelpers.ComputedString("The GraphQL Node ID of the user."),
+			"active":       schemahelpers.ComputedBool("Whether the user is active in the system."),
+			"display_name": schemahelpers.ComputedString("The display name of the user."),
+			"email":        schemahelpers.ComputedString("The email address of the user."),
 			"key": schema.Int64Attribute{
 				Description: "The numeric key identifier of the user.",
 				Computed:    true,
 			},
-			"name": schema.StringAttribute{
-				Description: "The name of the user.",
-				Computed:    true,
-			},
-			"role_assignment_principal": schema.StringAttribute{
-				Description: "An opaque principal identifier for role assignments. Use this value when creating role assignments.",
-				Computed:    true,
-			},
-			"sso_user": schema.BoolAttribute{
-				Description: "Whether the user is an SSO user.",
-				Computed:    true,
-			},
-			"username": schema.StringAttribute{
-				Description: "The username of the user to look up.",
-				Required:    true,
-			},
+			"name":                      schemahelpers.ComputedString("The name of the user."),
+			"role_assignment_principal": schemahelpers.ComputedString("An opaque principal identifier for role assignments. Use this value when creating role assignments."),
+			"sso_user":                  schemahelpers.ComputedBool("Whether the user is an SSO user."),
+			"username":                  schemahelpers.RequiredString("The username of the user to look up."),
 		},
 	}
 }

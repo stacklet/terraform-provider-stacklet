@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 
+	"github.com/stacklet/terraform-provider-stacklet/internal/datasources/schemahelpers"
 	"github.com/stacklet/terraform-provider-stacklet/internal/errors"
 	"github.com/stacklet/terraform-provider-stacklet/internal/models"
 )
@@ -27,19 +27,9 @@ func (d *platformDataSource) Schema(_ context.Context, _ datasource.SchemaReques
 	resp.Schema = schema.Schema{
 		Description: "Retrieve information about the Stacklet platform.",
 		Attributes: map[string]schema.Attribute{
-			"id": schema.StringAttribute{
-				Description: "The GraphQL Node ID.",
-				Computed:    true,
-			},
-			"external_id": schema.StringAttribute{
-				Description: "The external ID for the deployment.",
-				Computed:    true,
-			},
-			"execution_regions": schema.ListAttribute{
-				Description: "List of regions for which execution is enabled.",
-				Computed:    true,
-				ElementType: types.StringType,
-			},
+			"id":                schemahelpers.ComputedString("The GraphQL Node ID."),
+			"external_id":       schemahelpers.ComputedString("The external ID for the deployment."),
+			"execution_regions": schemahelpers.ComputedStrings("List of regions for which execution is enabled."),
 			"aws_account_customer_config": schema.SingleNestedAttribute{
 				Description: "Customer configuration for AWS accounts.",
 				Computed:    true,
