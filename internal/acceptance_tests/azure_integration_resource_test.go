@@ -30,6 +30,11 @@ resource "stacklet_azure_integration" "test" {
         storage_account_id = "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
         container          = "exports"
         path               = "/monthly"
+      },
+      {
+        # path is omitted on purpose, to check that it's sent as empty
+        storage_account_id = "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+        container          = "raw"
       }
     ]
     security_contexts = [
@@ -49,9 +54,11 @@ resource "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.id", "11111111-1111-1111-1111-111111111111"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.management_group_ids.0", "mg-1"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.subscription_ids.0", "22222222-2222-2222-2222-222222222222"),
-				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.#", "1"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.#", "2"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.0.container", "exports"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.0.path", "/monthly"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.1.container", "raw"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.1.path", ""),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.#", "1"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.name", "custom-ctx"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.extra_roles.0", "Reader"),
@@ -88,6 +95,11 @@ resource "stacklet_azure_integration" "test" {
         storage_account_id = "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
         container          = "exports"
         path               = "/monthly"
+      },
+      {
+        # path is omitted on purpose, to check that it's sent as empty
+        storage_account_id = "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/costexports"
+        container          = "raw"
       }
     ]
     security_contexts = [
