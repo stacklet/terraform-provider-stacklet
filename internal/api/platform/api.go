@@ -10,6 +10,7 @@ type API struct {
 	AccountGroup            accountGroupAPI
 	AccountGroupMapping     accountGroupMappingAPI
 	AnthropicIntegration    anthropicIntegrationAPI
+	AzureIntegration        azureIntegrationAPI
 	Binding                 bindingAPI
 	ConfigurationProfile    configurationProfileAPI
 	DatadogIntegration      datadogIntegrationAPI
@@ -38,6 +39,7 @@ func New(config ClientConfig) *API {
 		AccountGroup:            accountGroupAPI{c},
 		AccountGroupMapping:     accountGroupMappingAPI{c},
 		AnthropicIntegration:    anthropicIntegrationAPI{c},
+		AzureIntegration:        azureIntegrationAPI{c},
 		Binding:                 bindingAPI{c},
 		ConfigurationProfile:    configurationProfileAPI{c},
 		DatadogIntegration:      datadogIntegrationAPI{c},
