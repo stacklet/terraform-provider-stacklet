@@ -63,6 +63,9 @@ func (m AzureIntegrationDataSource) buildCustomerConfig(config platform.AzureInt
 			"id":                   types.StringValue(config.Tenant.ID),
 			"management_group_ids": typehelpers.StringsList(config.Tenant.ManagementGroupIDs),
 			"subscription_ids":     typehelpers.StringsList(config.Tenant.SubscriptionIDs),
+
+			"exclude_management_group_ids": typehelpers.StringsList(config.Tenant.ExcludeManagementGroupIDs),
+			"exclude_subscription_ids":     typehelpers.StringsList(config.Tenant.ExcludeSubscriptionIDs),
 		},
 	)
 	diags.Append(d...)
@@ -299,13 +302,43 @@ func (m AzureIntegrationDataSource) buildAccessTenant(tenant platform.AzureInteg
 		return nullObj, diags
 	}
 
+	excludedManagementGroups, d := typehelpers.ObjectList[AzureIntegrationAccessTenantEntryModel](
+		tenant.ExcludedManagementGroups,
+		func(mg platform.AzureIntegrationAccessTenantManagementGroup) (map[string]attr.Value, diag.Diagnostics) {
+			return map[string]attr.Value{
+				"id":   types.StringValue(mg.ID),
+				"name": types.StringValue(mg.Name),
+			}, nil
+		},
+	)
+	diags.Append(d...)
+	if diags.HasError() {
+		return nullObj, diags
+	}
+
+	excludedSubscriptions, d := typehelpers.ObjectList[AzureIntegrationAccessTenantEntryModel](
+		tenant.ExcludedSubscriptions,
+		func(s platform.AzureIntegrationAccessTenantSubscription) (map[string]attr.Value, diag.Diagnostics) {
+			return map[string]attr.Value{
+				"id":   types.StringValue(s.ID),
+				"name": types.StringValue(s.Name),
+			}, nil
+		},
+	)
+	diags.Append(d...)
+	if diags.HasError() {
+		return nullObj, diags
+	}
+
 	return types.ObjectValue(
 		AzureIntegrationAccessTenantModel{}.AttributeTypes(),
 		map[string]attr.Value{
-			"id":                types.StringValue(tenant.ID),
-			"domain":            types.StringValue(tenant.Domain),
-			"management_groups": managementGroups,
-			"subscriptions":     subscriptions,
+			"id":                         types.StringValue(tenant.ID),
+			"domain":                     types.StringValue(tenant.Domain),
+			"management_groups":          managementGroups,
+			"subscriptions":              subscriptions,
+			"excluded_management_groups": excludedManagementGroups,
+			"excluded_subscriptions":     excludedSubscriptions,
 		},
 	)
 }
@@ -348,9 +381,11 @@ func (m AzureIntegrationCustomerInfraModel) AttributeTypes() map[string]attr.Typ
 
 // AzureIntegrationCustomerTenantModel is the model for the Azure customer tenant.
 type AzureIntegrationCustomerTenantModel struct {
-	ID                 types.String `tfsdk:"id"`
-	ManagementGroupIDs types.List   `tfsdk:"management_group_ids"`
-	SubscriptionIDs    types.List   `tfsdk:"subscription_ids"`
+	ID                        types.String `tfsdk:"id"`
+	ManagementGroupIDs        types.List   `tfsdk:"management_group_ids"`
+	SubscriptionIDs           types.List   `tfsdk:"subscription_ids"`
+	ExcludeManagementGroupIDs types.List   `tfsdk:"exclude_management_group_ids"`
+	ExcludeSubscriptionIDs    types.List   `tfsdk:"exclude_subscription_ids"`
 }
 
 func (m AzureIntegrationCustomerTenantModel) AttributeTypes() map[string]attr.Type {
@@ -358,6 +393,9 @@ func (m AzureIntegrationCustomerTenantModel) AttributeTypes() map[string]attr.Ty
 		"id":                   types.StringType,
 		"management_group_ids": types.ListType{ElemType: types.StringType},
 		"subscription_ids":     types.ListType{ElemType: types.StringType},
+
+		"exclude_management_group_ids": types.ListType{ElemType: types.StringType},
+		"exclude_subscription_ids":     types.ListType{ElemType: types.StringType},
 	}
 }
 
@@ -463,6 +501,9 @@ type AzureIntegrationAccessTenantModel struct {
 	Domain           types.String `tfsdk:"domain"`
 	ManagementGroups types.List   `tfsdk:"management_groups"`
 	Subscriptions    types.List   `tfsdk:"subscriptions"`
+
+	ExcludedManagementGroups types.List `tfsdk:"excluded_management_groups"`
+	ExcludedSubscriptions    types.List `tfsdk:"excluded_subscriptions"`
 }
 
 func (m AzureIntegrationAccessTenantModel) AttributeTypes() map[string]attr.Type {
@@ -471,6 +512,9 @@ func (m AzureIntegrationAccessTenantModel) AttributeTypes() map[string]attr.Type
 		"domain":            types.StringType,
 		"management_groups": objectListType(AzureIntegrationAccessTenantEntryModel{}.AttributeTypes()),
 		"subscriptions":     objectListType(AzureIntegrationAccessTenantEntryModel{}.AttributeTypes()),
+
+		"excluded_management_groups": objectListType(AzureIntegrationAccessTenantEntryModel{}.AttributeTypes()),
+		"excluded_subscriptions":     objectListType(AzureIntegrationAccessTenantEntryModel{}.AttributeTypes()),
 	}
 }
 

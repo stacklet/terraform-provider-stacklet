@@ -85,6 +85,16 @@ func (r *azureIntegrationResource) Schema(_ context.Context, _ resource.SchemaRe
 								Optional:    true,
 								ElementType: types.StringType,
 							},
+							"exclude_management_group_ids": schema.ListAttribute{
+								Description: "Management groups to leave out of the scope, with everything under them. Each must be under one of the management groups to manage, or anywhere in the tenant if the whole tenant is connected. Azure can't deny a role assignment inherited from a management group, so account discovery skips what is excluded.",
+								Optional:    true,
+								ElementType: types.StringType,
+							},
+							"exclude_subscription_ids": schema.ListAttribute{
+								Description: "Subscriptions to leave out of the scope. Each must be under one of the management groups to manage, or anywhere in the tenant if the whole tenant is connected.",
+								Optional:    true,
+								ElementType: types.StringType,
+							},
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{
@@ -134,6 +144,9 @@ func (r *azureIntegrationResource) Schema(_ context.Context, _ resource.SchemaRe
 							"id":                   schemahelpers.ComputedString("The Entra tenant ID."),
 							"management_group_ids": schemahelpers.ComputedStrings("Management groups to manage within the tenant."),
 							"subscription_ids":     schemahelpers.ComputedStrings("Individual subscriptions to manage within the tenant."),
+
+							"exclude_management_group_ids": schemahelpers.ComputedStrings("Management groups to leave out of the scope, with everything under them."),
+							"exclude_subscription_ids":     schemahelpers.ComputedStrings("Subscriptions to leave out of the scope."),
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{
@@ -207,6 +220,9 @@ func (r *azureIntegrationResource) Schema(_ context.Context, _ resource.SchemaRe
 							"domain":            schemahelpers.ComputedString("The primary domain of the tenant."),
 							"management_groups": computedIDNameList("Accessible management groups."),
 							"subscriptions":     computedIDNameList("Accessible subscriptions."),
+
+							"excluded_management_groups": computedIDNameList("Management groups left out of the scope."),
+							"excluded_subscriptions":     computedIDNameList("Subscriptions left out of the scope."),
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{
@@ -420,10 +436,14 @@ func buildAzureTenantInput(ctx context.Context, obj types.Object) (*platform.Azu
 	// from the config removes it from the integration, instead of leaving it as is.
 	managementGroupIDs := nonNilStrings(platform.StringsList(m.ManagementGroupIDs))
 	subscriptionIDs := nonNilStrings(platform.StringsList(m.SubscriptionIDs))
+	excludeManagementGroupIDs := nonNilStrings(platform.StringsList(m.ExcludeManagementGroupIDs))
+	excludeSubscriptionIDs := nonNilStrings(platform.StringsList(m.ExcludeSubscriptionIDs))
 	input := &platform.AzureIntegrationCustomerTenantInput{
-		ID:                 m.ID.ValueStringPointer(),
-		ManagementGroupIDs: &managementGroupIDs,
-		SubscriptionIDs:    &subscriptionIDs,
+		ID:                        m.ID.ValueStringPointer(),
+		ManagementGroupIDs:        &managementGroupIDs,
+		SubscriptionIDs:           &subscriptionIDs,
+		ExcludeManagementGroupIDs: &excludeManagementGroupIDs,
+		ExcludeSubscriptionIDs:    &excludeSubscriptionIDs,
 	}
 	return input, diags
 }
