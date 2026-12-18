@@ -22,6 +22,8 @@ resource "stacklet_azure_integration" "test" {
     tenant = {
       id               = "11111111-1111-1111-1111-111111111111"
       subscription_ids = ["22222222-2222-2222-2222-222222222222"]
+
+      exclude_subscription_ids = ["33333333-3333-3333-3333-333333333333"]
     }
     cost_sources = [
       {
@@ -48,6 +50,7 @@ data "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.infrastructure.resource_location", "eastus"),
 				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.tenant.id", "11111111-1111-1111-1111-111111111111"),
 				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.tenant.subscription_ids.0", "22222222-2222-2222-2222-222222222222"),
+				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.tenant.exclude_subscription_ids.0", "33333333-3333-3333-3333-333333333333"),
 				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.cost_sources.0.container", "exports"),
 				resource.TestCheckResourceAttr("data.stacklet_azure_integration.test", "customer_config.security_contexts.0.name", "custom-ctx"),
 			),

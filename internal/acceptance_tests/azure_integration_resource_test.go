@@ -24,6 +24,9 @@ resource "stacklet_azure_integration" "test" {
       id                   = "11111111-1111-1111-1111-111111111111"
       management_group_ids = ["mg-1"]
       subscription_ids     = ["22222222-2222-2222-2222-222222222222"]
+
+      exclude_management_group_ids = ["mg-1-sandbox"]
+      exclude_subscription_ids     = ["33333333-3333-3333-3333-333333333333"]
     }
     cost_sources = [
       {
@@ -54,6 +57,8 @@ resource "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.id", "11111111-1111-1111-1111-111111111111"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.management_group_ids.0", "mg-1"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.subscription_ids.0", "22222222-2222-2222-2222-222222222222"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_management_group_ids.0", "mg-1-sandbox"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_subscription_ids.0", "33333333-3333-3333-3333-333333333333"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.#", "2"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.0.container", "exports"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.0.path", "/monthly"),
@@ -89,6 +94,9 @@ resource "stacklet_azure_integration" "test" {
       id                   = "11111111-1111-1111-1111-111111111111"
       management_group_ids = ["mg-1", "mg-2"]
       subscription_ids     = ["22222222-2222-2222-2222-222222222222"]
+
+      exclude_management_group_ids = ["mg-1-sandbox", "mg-2-sandbox"]
+      exclude_subscription_ids     = ["33333333-3333-3333-3333-333333333333"]
     }
     cost_sources = [
       {
@@ -114,6 +122,8 @@ resource "stacklet_azure_integration" "test" {
 			Check: resource.ComposeAggregateTestCheckFunc(
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.infrastructure.resource_location", "westus"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.management_group_ids.#", "2"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_management_group_ids.#", "2"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_subscription_ids.#", "1"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.extra_roles.#", "2"),
 			),
 		},
@@ -149,6 +159,8 @@ resource "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.infrastructure.resource_prefix", ""),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.management_group_ids.#", "0"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.subscription_ids.#", "1"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_management_group_ids.#", "0"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.tenant.exclude_subscription_ids.#", "0"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.cost_sources.#", "1"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "customer_config.security_contexts.0.extra_roles.#", "0"),
 			),
@@ -173,6 +185,9 @@ resource "stacklet_azure_integration" "test" {
       id                   = local.tenant_id
       management_group_ids = ["mg-1", "mg-2"]
       subscription_ids     = [local.subscription_id]
+
+      exclude_management_group_ids = ["mg-1-sandbox"]
+      exclude_subscription_ids     = ["33333333-3333-3333-3333-333333333333"]
     }
     cost_sources = [
       {
@@ -216,6 +231,12 @@ resource "stacklet_azure_integration" "test" {
       ]
       subscriptions = [
         { id = local.subscription_id, name = "Subscription" },
+      ]
+      excludedManagementGroups = [
+        { id = "mg-1-sandbox", name = "Sandbox" },
+      ]
+      excludedSubscriptions = [
+        { id = "33333333-3333-3333-3333-333333333333", name = "Scratch" },
       ]
     }
     costSources = [
@@ -261,6 +282,8 @@ resource "stacklet_azure_integration" "test" {
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.tenant.domain", "example.onmicrosoft.com"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.tenant.management_groups.#", "2"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.tenant.subscriptions.0.name", "Subscription"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.tenant.excluded_management_groups.0.name", "Sandbox"),
+				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.tenant.excluded_subscriptions.0.id", "33333333-3333-3333-3333-333333333333"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.cost_sources.#", "2"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.cost_sources.1.container_url", "https://costexports.blob.core.windows.net/raw"),
 				resource.TestCheckResourceAttr("stacklet_azure_integration.test", "access_config.events.identity.principal_id", "66666666-6666-6666-6666-666666666666"),

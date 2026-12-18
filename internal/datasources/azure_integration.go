@@ -62,6 +62,9 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 							"id":                   schemahelpers.ComputedString("The Entra tenant ID."),
 							"management_group_ids": schemahelpers.ComputedStrings("Management groups to manage within the tenant."),
 							"subscription_ids":     schemahelpers.ComputedStrings("Individual subscriptions to manage within the tenant."),
+
+							"exclude_management_group_ids": schemahelpers.ComputedStrings("Management groups to leave out of the scope, with everything under them."),
+							"exclude_subscription_ids":     schemahelpers.ComputedStrings("Subscriptions to leave out of the scope."),
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{
@@ -135,6 +138,9 @@ func (d *azureIntegrationDataSource) Schema(_ context.Context, _ datasource.Sche
 							"domain":            schemahelpers.ComputedString("The primary domain of the tenant."),
 							"management_groups": computedIDNameList("Accessible management groups."),
 							"subscriptions":     computedIDNameList("Accessible subscriptions."),
+
+							"excluded_management_groups": computedIDNameList("Management groups left out of the scope."),
+							"excluded_subscriptions":     computedIDNameList("Subscriptions left out of the scope."),
 						},
 					},
 					"cost_sources": schema.ListNestedAttribute{

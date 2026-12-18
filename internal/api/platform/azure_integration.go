@@ -37,9 +37,11 @@ type AzureIntegrationCustomerInfrastructure struct {
 
 // AzureIntegrationCustomerTenant identifies the Entra tenant Stacklet will manage.
 type AzureIntegrationCustomerTenant struct {
-	ID                 string   `graphql:"id"`
-	ManagementGroupIDs []string `graphql:"managementGroupIds"`
-	SubscriptionIDs    []string `graphql:"subscriptionIds"`
+	ID                        string   `graphql:"id"`
+	ManagementGroupIDs        []string `graphql:"managementGroupIds"`
+	SubscriptionIDs           []string `graphql:"subscriptionIds"`
+	ExcludeManagementGroupIDs []string `graphql:"excludeManagementGroupIds"`
+	ExcludeSubscriptionIDs    []string `graphql:"excludeSubscriptionIds"`
 }
 
 // AzureIntegrationCustomerCostSource identifies a storage container holding cost data exports.
@@ -91,10 +93,12 @@ type AzureIntegrationAccessWIFPrincipals struct {
 
 // AzureIntegrationAccessTenant identifies an accessible Entra tenant.
 type AzureIntegrationAccessTenant struct {
-	ID               string                                        `graphql:"id"`
-	Domain           string                                        `graphql:"domain"`
-	ManagementGroups []AzureIntegrationAccessTenantManagementGroup `graphql:"managementGroups"`
-	Subscriptions    []AzureIntegrationAccessTenantSubscription    `graphql:"subscriptions"`
+	ID                       string                                        `graphql:"id"`
+	Domain                   string                                        `graphql:"domain"`
+	ManagementGroups         []AzureIntegrationAccessTenantManagementGroup `graphql:"managementGroups"`
+	Subscriptions            []AzureIntegrationAccessTenantSubscription    `graphql:"subscriptions"`
+	ExcludedManagementGroups []AzureIntegrationAccessTenantManagementGroup `graphql:"excludedManagementGroups"`
+	ExcludedSubscriptions    []AzureIntegrationAccessTenantSubscription    `graphql:"excludedSubscriptions"`
 }
 
 // AzureIntegrationAccessTenantManagementGroup provides details about a connected management group.
@@ -165,9 +169,11 @@ type AzureIntegrationCustomerInfrastructureInput struct {
 
 // AzureIntegrationCustomerTenantInput is the input for the tenant config of the Azure integration.
 type AzureIntegrationCustomerTenantInput struct {
-	ID                 *string   `json:"id"`
-	ManagementGroupIDs *[]string `json:"managementGroupIds"`
-	SubscriptionIDs    *[]string `json:"subscriptionIds"`
+	ID                        *string   `json:"id"`
+	ManagementGroupIDs        *[]string `json:"managementGroupIds"`
+	SubscriptionIDs           *[]string `json:"subscriptionIds"`
+	ExcludeManagementGroupIDs *[]string `json:"excludeManagementGroupIds"`
+	ExcludeSubscriptionIDs    *[]string `json:"excludeSubscriptionIds"`
 }
 
 // AzureIntegrationCustomerCostSourceInput is the input for one cost source of the Azure integration.
